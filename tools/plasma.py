@@ -236,7 +236,7 @@ def lines() -> Sheet:
 
 
 def tasks() -> Sheet:
-    """Botones de la barra: recuadro de 40 px en una barra de 48 y, abajo, la rayita de «abierto»."""
+    """Botones de la barra: recuadro con 4 px libres arriba y abajo y, dentro, la rayita de «abierto»."""
     sheet = Sheet()
     sheet.hint("hint-stretch-borders", 4, 4)
     corner, center, gap = 12, 24, 4  # 12 + 24 + 12: con un botón de 48 px no se estira nada
@@ -264,7 +264,10 @@ def tasks() -> Sheet:
     states["hover"] = ([(cls, opacity, radius, inset - gap + 0.5) for cls, opacity, radius, inset in over], "")
     for name, (layers, bottom) in states.items():
         sheet.frame(f"{name}-", layers, corner=corner, center=center, bottom=bottom)
-        sheet.margins(f"{name}-", 8, 8, 8, 8)
+        # Plasma solo usa sus tamaños de icono (22, 32, 48…): con estos márgenes sale a 32 en barras de
+        # 48 a 55 px. Un poco arriba, porque la rayita también pesa.
+        # Los lados son la separación entre iconos: 4 px, que se suman al alto de la barra.
+        sheet.margins(f"{name}-", 3, 2, 5, 2)
     # Tan ancho como lo que lleve hecho, así que las esquinas tienen que caber en muy poco.
     line = '<rect class="ColorScheme-PositiveText" fill="currentColor" width="16" height="3"/>'
     sheet.frame("progress-", [("PositiveText", 0.12, 2, 0)], corner=3, bottom=line)
