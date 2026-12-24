@@ -27,6 +27,8 @@ if [[ "${missing}" != "${expected}" ]]; then
 fi
 echo "bien   solo faltan los paquetes de plasmacenter"
 # Las galerías están escritas con PyQt.
+# Los servidores de Fedora fallan a ratos, mientras se actualizan: se reintenta la descarga del índice, no las pruebas.
+for _ in 1 2 3; do dnf makecache >/tmp/log 2>&1 && break || sleep 20; done
 dnf install -y --setopt=install_weak_deps=False python3-pyqt6 >/tmp/log 2>&1 || { cat /tmp/log; exit 1; }
 export HOME=/tmp/home && mkdir -p "${HOME}"
 scripts/dev.sh test
