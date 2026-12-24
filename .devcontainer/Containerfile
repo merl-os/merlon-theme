@@ -1,0 +1,10 @@
+# Lo que hace falta para empaquetar y probar Aerro, que no se compila: es todo datos.
+# La versión de Fedora debe coincidir con la del equipo.
+FROM registry.fedoraproject.org/fedora:45
+
+RUN dnf install -y --setopt=install_weak_deps=False \
+        dbus-daemon python3 rpm-build rpmlint \
+    && dnf clean all
+
+WORKDIR /workspace
+CMD ["/bin/bash"]

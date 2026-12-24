@@ -1,0 +1,123 @@
+/*
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ *
+ * Rows of lists, trees and tables.
+ *
+ * The chosen row is full of accent colour, not softly tinted as in the file manager of Windows 11.
+ * Many programs (the files of Dolphin, and whatever uses Kirigami's TitleSubtitle) let the style
+ * paint the background and then write on their own with the colour of "text over the selection":
+ * on a soft background that text cannot be read. tests/gallery-widgets.py has a list that does it.
+ */
+
+itemdelegate,
+checkdelegate,
+radiodelegate,
+switchdelegate,
+swipedelegate,
+itemviewitem
+{
+    &:hovered {
+        border: none;
+        background-color: var(--aerro-hover);
+    }
+
+    &:active-focus {
+        border: none;
+        outline: none;
+        background-color: var(--aerro-hover);
+    }
+
+    &:visual-focus {
+        outline: var(--focus-outline);
+    }
+
+    &:highlighted,
+    &:pressed {
+        border: none;
+        background-color: var(--aerro-accent);
+        color: var(--aerro-on-accent);
+    }
+}
+
+itemviewitem
+{
+    /* 28 + 2 + 2 of the inset. */
+    height: 32px;
+    padding: 2px 6px 2px 6px;
+
+    /*
+     * Of a list that Union does not recognize, such as the places of Dolphin, nothing says whether
+     * it has the focus. Without it, those write in the normal text colour.
+     */
+    &:highlighted {
+        background-color: var(--aerro-row-selected);
+        color: var(--aerro-text);
+    }
+}
+
+listview itemviewitem:highlighted,
+treeview itemviewitem:highlighted,
+tableview itemviewitem:highlighted,
+/* Files in Dolphin: they are chosen by the whole tile. */
+graphicsview itemviewitem:highlighted
+{
+    border: none;
+    background-color: var(--aerro-accent);
+    color: var(--aerro-on-accent);
+}
+
+graphicsview focusframe
+{
+    border: 1px solid var(--aerro-stroke-strong);
+
+    &:highlighted {
+        border: 1px solid var(--aerro-accent);
+    }
+}
+
+treeviewdelegate,
+tableviewdelegate
+{
+    &:hovered,
+    &:active-focus {
+        border: none;
+        background-color: var(--aerro-hover);
+    }
+
+    &:highlighted,
+    &.selected {
+        border: none;
+        color: var(--aerro-on-accent);
+        background-color: var(--aerro-accent);
+    }
+}
+
+headerviewdelegate
+{
+    border: none;
+    border-right: 1px solid var(--aerro-stroke);
+    background-color: transparent;
+    color: var(--aerro-secondary);
+    text-alignment: content start center 1;
+    padding: 4px 8px 4px 8px;
+
+    &:hovered {
+        background-color: var(--aerro-hover);
+    }
+
+    &:pressed {
+        background-color: var(--aerro-pressed);
+    }
+
+    &:disabled {
+        border: none;
+        background-color: transparent;
+    }
+}
+
+rubberband
+{
+    border: 1px solid var(--aerro-accent);
+    border-radius: 0px;
+    background-color: modify-color(var(--aerro-accent) set-alpha 0.25);
+}

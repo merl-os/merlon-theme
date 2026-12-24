@@ -1,0 +1,67 @@
+/*
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ *
+ * Colours and sizes. Every colour comes from the user's colour scheme, so the same style is
+ * light or dark and follows the accent colour. Those without "aerro" in their name are Breeze's.
+ */
+
+:root {
+    --aerro-text: custom-color("kcolorscheme", "active", "window", "foreground", "text");
+    --aerro-window: custom-color("kcolorscheme", "active", "window", "background", "normal");
+    --aerro-view: custom-color("kcolorscheme", "active", "view", "background", "normal");
+    --aerro-button: custom-color("kcolorscheme", "active", "button", "background", "normal");
+    --aerro-accent: custom-color("kcolorscheme", "active", "selection", "background", "normal");
+    --aerro-on-accent: custom-color("kcolorscheme", "active", "selection", "foreground", "text");
+
+    /* What is drawn over any background: the colour of the text, almost transparent. */
+    --aerro-hover: modify-color(var(--aerro-text) set-alpha 0.06);
+    --aerro-pressed: modify-color(var(--aerro-text) set-alpha 0.035);
+    --aerro-selected: modify-color(var(--aerro-text) set-alpha 0.08);
+    --aerro-stroke: modify-color(var(--aerro-text) set-alpha 0.1);
+    --aerro-stroke-bottom: modify-color(var(--aerro-text) set-alpha 0.18);
+    --aerro-stroke-strong: modify-color(var(--aerro-text) set-alpha 0.5);
+    --aerro-secondary: modify-color(var(--aerro-text) set-alpha 0.65);
+    --aerro-disabled: modify-color(var(--aerro-text) set-alpha 0.36);
+
+    --aerro-row-selected: modify-color(var(--aerro-accent) set-alpha 0.2);
+    --aerro-accent-hover: mix(var(--aerro-accent), var(--aerro-window), 0.1);
+    --aerro-accent-pressed: mix(var(--aerro-accent), var(--aerro-window), 0.2);
+    --aerro-control-hover: mix(var(--aerro-button), var(--aerro-text), 0.04);
+    --aerro-control-pressed: mix(var(--aerro-button), var(--aerro-window), 0.6);
+    --aerro-control-disabled: modify-color(var(--aerro-text) set-alpha 0.04);
+
+    /* Controls have small corners; windows, menus and dialogs, bigger ones. */
+    --corner-radius: 4px;
+    --aerro-overlay-radius: 8px;
+
+    /* Focus with the keyboard: a line in the colour of the text. */
+    --focus-outline: 2px solid var(--aerro-text);
+    --focus-color: modify-color(var(--aerro-accent) set-alpha 0.35);
+    --highlight-hover-color: var(--aerro-hover);
+
+    --window-border-color: var(--aerro-stroke);
+    --view-border-color: var(--aerro-stroke);
+    --header-border-color: var(--aerro-stroke);
+    --window-active-border-color: var(--aerro-stroke);
+    --window-inactive-border-color: var(--aerro-stroke);
+    --header-active-border-color: var(--aerro-stroke);
+    --header-inactive-border-color: var(--aerro-stroke);
+    --tooltip-border-color: var(--aerro-stroke);
+    --card-border-color: var(--aerro-stroke);
+    --card-hover-color: var(--aerro-control-hover);
+    --card-pressed-color: var(--aerro-control-pressed);
+
+    --button-active-border-color: var(--aerro-stroke);
+    --button-active-header-border-color: var(--aerro-stroke);
+    --button-active-header-highlight-color: var(--aerro-pressed);
+    --button-active-header-checked-color: var(--aerro-selected);
+    --button-active-highlight-color: var(--aerro-control-pressed);
+    --button-active-border-highlight-color: var(--aerro-stroke);
+    --button-active-checked-color: var(--aerro-selected);
+    --button-shadow: none;
+    --button-focus: var(--focus-outline);
+
+    --scrollbar-size: 14px;
+    --popup-shadow-size: 20px;
+    --dialog-shadow: 0px 8px 32px 0px rgba(0, 0, 0, 0.28);
+}

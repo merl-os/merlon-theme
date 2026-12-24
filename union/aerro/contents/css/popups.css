@@ -1,0 +1,97 @@
+/*
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ *
+ * What opens above the window: menus, dialogs, tooltips.
+ */
+
+menu,
+popup,
+popup.combobox
+{
+    padding: 4px;
+    border: 1px solid var(--aerro-stroke);
+    border-radius: var(--aerro-overlay-radius);
+    background-color: var(--tooltip-background-color);
+    box-shadow: 0px 6px var(--popup-shadow-size) 0px rgba(0, 0, 0, 0.24);
+}
+
+menuitem
+{
+    height: 32px;
+    padding: 6px 10px 6px 10px;
+    spacing: 10px;
+
+    &:hovered,
+    &:highlighted,
+    &.with-submenu:highlighted {
+        border: none;
+        background-color: var(--aerro-hover);
+        color: var(--aerro-text);
+    }
+
+    &:pressed,
+    &.with-submenu:pressed {
+        border: none;
+        background-color: var(--aerro-pressed);
+        color: var(--aerro-text);
+    }
+
+    &:disabled {
+        border: none;
+        background-color: transparent;
+        color: var(--aerro-disabled);
+    }
+
+    shortcuttext {
+        color: var(--aerro-secondary);
+    }
+}
+
+menuseparator
+{
+    /* QtWidgets draws no separator if any of the four sides is zero. */
+    inset: 4px;
+    background-color: var(--aerro-stroke);
+}
+
+menubaritem
+{
+    padding: 6px 10px 6px 10px;
+
+    &:hovered,
+    &:highlighted {
+        border: none;
+        background-color: var(--aerro-hover);
+    }
+
+    &:pressed {
+        border: none;
+        background-color: var(--aerro-pressed);
+        color: var(--aerro-text);
+    }
+}
+
+popup.combobox
+{
+    itemviewitem:highlight,
+    itemdelegate:highlight,
+    itemviewitem:highlighted,
+    itemdelegate:highlighted {
+        border: none;
+        background-color: var(--aerro-selected);
+        color: var(--aerro-text);
+    }
+}
+
+dialog
+{
+    border: 1px solid var(--aerro-stroke);
+    border-radius: var(--aerro-overlay-radius);
+}
+
+tooltip
+{
+    padding: 6px 8px 6px 8px;
+    border: 1px solid var(--aerro-stroke);
+    border-radius: var(--corner-radius);
+}

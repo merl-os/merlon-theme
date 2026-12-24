@@ -1,0 +1,125 @@
+/*
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ *
+ * Progress bars, sliders and scroll bars: thin lines, without frames.
+ */
+
+progressbar
+{
+    border: none;
+    border-radius: 2px;
+    background-color: var(--aerro-selected);
+    /* The figure goes after the bar and not over it. */
+    text-alignment: item end center 0;
+
+    &.horizontal {
+        height: 4px;
+    }
+
+    &.vertical {
+        width: 4px;
+    }
+
+    & > track,
+    & > chunk {
+        border: none;
+        border-radius: 2px;
+        background-color: var(--aerro-accent);
+    }
+
+    &:disabled > track,
+    &:disabled > chunk {
+        border: none;
+        background-color: var(--aerro-disabled);
+    }
+}
+
+slider,
+rangeslider
+{
+    border: none;
+    border-radius: 2px;
+    background-color: var(--aerro-stroke-strong);
+
+    &.horizontal {
+        height: 4px;
+    }
+
+    &.vertical {
+        width: 4px;
+    }
+
+    & > fill {
+        border: none;
+        border-radius: 2px;
+        background-color: var(--aerro-accent);
+    }
+
+    /* A disc with a dot of accent inside, that grows under the pointer. The disc is the border. */
+    & > handle {
+        width: 20px;
+        height: 20px;
+        border: 5px solid var(--aerro-control-hover);
+        border-radius: 10px;
+        outline: 1px solid var(--aerro-stroke);
+        background-color: var(--aerro-accent);
+
+        &:hovered {
+            border: 3px solid var(--aerro-control-hover);
+        }
+
+        &:pressed {
+            border: 6px solid var(--aerro-control-hover);
+        }
+    }
+
+    &:disabled > fill {
+        border: none;
+        background-color: var(--aerro-disabled);
+    }
+
+    &:disabled > handle {
+        background-color: var(--aerro-disabled);
+    }
+}
+
+slider:pressed > handle,
+rangeslider > handle:pressed
+{
+    border: 6px solid var(--aerro-control-hover);
+    background-color: var(--aerro-accent);
+}
+
+slider:visual-focus > handle,
+rangeslider > handle:active-focus
+{
+    border-color: var(--aerro-stroke);
+    outline: var(--focus-outline);
+}
+
+scrollbar
+{
+    padding: 4px;
+
+    &.horizontal,
+    &.vertical {
+        border: none;
+    }
+
+    & > handle {
+        border: none;
+        border-radius: 3px;
+        background-color: modify-color(var(--aerro-text) set-alpha 0.35);
+
+        &:hovered,
+        &:pressed {
+            border: none;
+            background-color: var(--aerro-stroke-strong);
+        }
+
+        &:disabled {
+            border: none;
+            background-color: var(--aerro-stroke);
+        }
+    }
+}

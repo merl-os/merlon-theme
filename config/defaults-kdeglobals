@@ -1,0 +1,4 @@
+[KDE]
+LookAndFeelPackage=org.aerro.light
+DefaultLightLookAndFeel=org.aerro.light
+DefaultDarkLookAndFeel=org.aerro.dark

@@ -1,0 +1,59 @@
+/*
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ *
+ * Bars, groups and the rest of what holds other things.
+ */
+
+toolbar
+{
+    padding-top: 4px;
+    padding-bottom: 6px;
+}
+
+statusbar
+{
+    border-top: none;
+    color: var(--aerro-secondary);
+}
+
+/* A group is a card. */
+groupbox
+{
+    padding: 12px;
+    border: 1px solid var(--aerro-stroke);
+    border-radius: var(--corner-radius);
+    background-color: modify-color(var(--aerro-text) set-alpha 0.025);
+    text-alignment: content start start 1;
+    icon-alignment: content start start 0;
+
+    & > header {
+        font-weight: 600;
+    }
+}
+
+card,
+chip
+{
+    border: 1px solid var(--aerro-stroke);
+    box-shadow: none;
+
+    &:hovered,
+    &:pressed {
+        border: 1px solid var(--aerro-stroke);
+    }
+}
+
+navigationtabbutton
+{
+    &:pressed,
+    &:checked {
+        border: none;
+        background-color: var(--aerro-selected);
+    }
+}
+
+inlinemessage
+{
+    padding: 8px;
+    border-color: var(--aerro-stroke);
+}

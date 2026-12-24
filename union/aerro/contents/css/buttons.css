@@ -1,0 +1,164 @@
+/*
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ *
+ * Buttons and what looks like one.
+ */
+
+button,
+roundbutton,
+delaybutton,
+combobox,
+toolbutton.raised
+{
+    padding: 6px 12px 6px 12px;
+    background-color: var(--aerro-button);
+    border: 1px solid var(--aerro-stroke);
+    /* The faint shadow that lifts it from the page. */
+    border-bottom-color: var(--aerro-stroke-bottom);
+
+    &:hovered {
+        background-color: var(--aerro-control-hover);
+        border-color: var(--aerro-stroke);
+        border-bottom-color: var(--aerro-stroke-bottom);
+    }
+
+    &:pressed {
+        background-color: var(--aerro-control-pressed);
+        border-color: var(--aerro-stroke);
+        color: var(--aerro-secondary);
+    }
+
+    &:disabled {
+        background-color: var(--aerro-control-disabled);
+        border-color: var(--aerro-stroke);
+        color: var(--aerro-disabled);
+    }
+}
+
+/*
+ * The one that does what the page is for, and those that stay pressed.
+ *
+ * "highlighted" alone is not enough: in a QDialog, Union 6.8 says it of every button, because any
+ * of them can become the default one. The one that Enter would press has the focus too. QtQuick
+ * says it only of the right one, so there it is enough to be inside a page. It cannot be written
+ * the other way round, as an exception for dialogs: inside tabs or scroll areas, Union does not
+ * see that there is a dialog around.
+ */
+button:highlighted:active-focus,
+page button:highlighted,
+applicationwindow button:highlighted,
+overlay button:highlighted,
+button:checked,
+roundbutton:checked,
+delaybutton:checked
+{
+    background-color: var(--aerro-accent);
+    border-color: var(--aerro-stroke);
+    color: var(--aerro-on-accent);
+
+    &:hovered {
+        background-color: var(--aerro-accent-hover);
+        color: var(--aerro-on-accent);
+    }
+
+    &:pressed {
+        background-color: var(--aerro-accent-pressed);
+        color: var(--aerro-on-accent);
+    }
+
+    &:disabled {
+        background-color: var(--aerro-control-disabled);
+        color: var(--aerro-disabled);
+    }
+}
+
+/* In a toolbar there is only a background when there is something to say. */
+toolbutton,
+button.flat,
+combobox.flat,
+roundbutton.flat
+{
+    border: none;
+    background-color: transparent;
+
+    &:hovered {
+        border: none;
+        background-color: var(--aerro-hover);
+    }
+
+    &:pressed {
+        border: none;
+        background-color: var(--aerro-pressed);
+    }
+
+    &:checked,
+    toolbar.header &:checked,
+    applicationheader &:checked {
+        border: none;
+        background-color: var(--aerro-selected);
+        color: var(--aerro-text);
+    }
+
+    &.menu-open {
+        border: none;
+        background-color: var(--aerro-pressed);
+
+        & > indicator {
+            border: none;
+            background-color: transparent;
+        }
+    }
+
+    &.with-menu-button > indicator {
+        border-left: none;
+
+        &:hovered {
+            border-left: none;
+            background-color: var(--aerro-hover);
+            border-radius: var(--corner-radius);
+        }
+    }
+
+    &:disabled {
+        border: none;
+        background-color: transparent;
+        color: var(--aerro-disabled);
+    }
+}
+
+combobox
+{
+    padding: 6px 10px 6px 10px;
+
+    /* With something to type, it is a field: see fields.css. */
+    &.editable,
+    &.flat.editable {
+        background-color: var(--aerro-view);
+        border: 1px solid var(--aerro-stroke);
+        border-bottom-color: var(--aerro-stroke-strong);
+
+        &:hovered {
+            background-color: var(--aerro-control-hover);
+            border-color: var(--aerro-stroke);
+            border-bottom-color: var(--aerro-stroke-strong);
+        }
+
+        &:active-focus,
+        &:visual-focus {
+            outline: none;
+            border-color: var(--aerro-stroke);
+            border-bottom: 2px solid var(--aerro-accent);
+        }
+    }
+}
+
+toolseparator
+{
+    background-color: var(--aerro-stroke);
+}
+
+delaybutton > fill
+{
+    border: none;
+    background-color: var(--aerro-accent);
+}

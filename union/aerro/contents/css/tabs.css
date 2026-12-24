@@ -1,0 +1,117 @@
+/*
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ *
+ * Tabs: the open one is part of the page below it, the rest are only their text.
+ */
+
+tabbutton
+{
+    height: 24px;
+    padding: 6px 12px 6px 12px;
+    background-color: transparent;
+    color: var(--aerro-secondary);
+
+    &[direction="top"],
+    &[direction="bottom"],
+    &[direction="left"],
+    &[direction="right"] {
+        border: none;
+    }
+
+    &:hovered,
+    &:pressed {
+        background-color: var(--aerro-hover);
+        color: var(--aerro-text);
+    }
+
+    &:disabled {
+        background-color: transparent;
+        color: var(--aerro-disabled);
+    }
+
+    &:checked,
+    &:highlighted {
+        border: 1px solid var(--aerro-stroke);
+        background-color: var(--aerro-view);
+        color: var(--aerro-text);
+
+        &[direction="top"] {
+            border: 1px solid var(--aerro-stroke);
+            border-bottom: none;
+            border-top-left-radius: 8px;
+            border-top-right-radius: 8px;
+        }
+
+        &[direction="bottom"] {
+            border: 1px solid var(--aerro-stroke);
+            border-top: none;
+            border-bottom-left-radius: 8px;
+            border-bottom-right-radius: 8px;
+        }
+
+        &[direction="left"] {
+            border: 1px solid var(--aerro-stroke);
+            border-right: none;
+            border-top-left-radius: 8px;
+            border-bottom-left-radius: 8px;
+        }
+
+        &[direction="right"] {
+            border: 1px solid var(--aerro-stroke);
+            border-left: none;
+            border-top-right-radius: 8px;
+            border-bottom-right-radius: 8px;
+        }
+    }
+
+    & > closebutton:hovered,
+    & > closebutton:pressed {
+        color: var(--aerro-text);
+        background-color: var(--aerro-selected);
+        border-radius: var(--corner-radius);
+    }
+}
+
+/* Those of QtQuick, which cannot be moved, are a row of choices and not sheets of paper. */
+tabbutton.immutable
+{
+    &[direction="top"],
+    &[direction="bottom"],
+    &[direction="left"],
+    &[direction="right"] {
+        border: none;
+        border-radius: var(--corner-radius);
+        background-color: transparent;
+
+        &:hovered {
+            background-color: var(--aerro-hover);
+        }
+
+        &:checked {
+            border: none;
+            border-radius: var(--corner-radius);
+            background-color: var(--aerro-selected);
+            color: var(--aerro-text);
+        }
+    }
+}
+
+tabbar
+{
+    &.immutable {
+        background-color: transparent;
+    }
+
+    &[direction="top"],
+    &[direction="bottom"],
+    &[direction="left"],
+    &[direction="right"] {
+        border: none;
+    }
+}
+
+tabwidget
+{
+    border: 1px solid var(--aerro-stroke);
+    background-color: var(--aerro-view);
+}

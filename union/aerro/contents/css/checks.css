@@ -1,0 +1,164 @@
+/*
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ *
+ * Check boxes, radio buttons and switches: hollow when off, full of accent when on.
+ */
+
+checkbox,
+checkdelegate,
+radiobutton,
+radiodelegate,
+menuitem
+{
+    & > indicator {
+        width: 18px;
+        height: 18px;
+        border: 1px solid var(--aerro-stroke-strong);
+        background-color: var(--aerro-pressed);
+        color: var(--aerro-on-accent);
+    }
+
+    &:hovered > indicator {
+        border-color: var(--aerro-stroke-strong);
+        background-color: var(--aerro-selected);
+    }
+
+    &:pressed > indicator {
+        border-color: var(--aerro-stroke);
+        background-color: var(--aerro-selected);
+    }
+
+    &:checked > indicator,
+    &.indeterminate > indicator {
+        border-color: var(--aerro-accent);
+        background-color: var(--aerro-accent);
+    }
+
+    &:visual-focus > indicator {
+        outline: var(--focus-outline);
+    }
+
+    &:disabled > indicator {
+        border: 1px solid var(--aerro-disabled);
+        background-color: transparent;
+    }
+}
+
+checkbox,
+checkdelegate,
+menuitem
+{
+    &:checked > indicator {
+        background-image: url("../images/check.svg") mask var(--aerro-on-accent);
+    }
+
+    &.indeterminate > indicator {
+        background-image: url("../images/partial.svg") mask var(--aerro-on-accent);
+    }
+}
+
+radiobutton,
+radiodelegate,
+menuitem.exclusive
+{
+    & > indicator {
+        border-radius: 9px;
+    }
+
+    /*
+     * The dot is what a thick border leaves inside. Union draws images at 1x and stretches them, so
+     * at a fractional scale a round one looks like an octagon. The empty one hides that of Breeze,
+     * because Union does not understand "none".
+     */
+    &:checked > indicator {
+        border: 5px solid var(--aerro-accent);
+        background-color: var(--aerro-on-accent);
+        background-image: url("../images/blank.svg");
+    }
+
+    &:checked:hovered > indicator {
+        border: 4px solid var(--aerro-accent);
+        background-color: var(--aerro-on-accent);
+        background-image: url("../images/blank.svg");
+    }
+
+    &:checked:disabled > indicator {
+        border: 5px solid var(--aerro-disabled);
+        background-color: var(--aerro-window);
+    }
+}
+
+/* In a menu the mark goes alone, without a box. */
+menuitem,
+menuitem checkbox,
+menuitem radiobutton
+{
+    & > indicator,
+    &:hovered > indicator,
+    &:checked > indicator {
+        border: none;
+        background-color: transparent;
+    }
+
+    &:checked > indicator {
+        background-image: url("../images/check.svg") mask var(--aerro-text);
+    }
+
+    &.exclusive:checked > indicator {
+        background-image: url("../images/dot.svg") mask var(--aerro-text);
+    }
+}
+
+switch,
+switchdelegate
+{
+    spacing: 10px;
+
+    & > indicator {
+        width: 40px;
+        height: 20px;
+        border-radius: 10px;
+        border: 1px solid var(--aerro-stroke-strong);
+        background-color: var(--aerro-pressed);
+
+        & > handle {
+            width: 12px;
+            height: 12px;
+            margin: 4px;
+            border: none;
+            border-radius: 6px;
+            background-color: var(--aerro-secondary);
+        }
+    }
+
+    &:hovered > indicator {
+        border-color: var(--aerro-stroke-strong);
+        background-color: var(--aerro-selected);
+    }
+
+    &:checked > indicator {
+        border-color: var(--aerro-accent);
+        background-color: var(--aerro-accent);
+
+        & > handle {
+            background-color: var(--aerro-on-accent);
+        }
+    }
+
+    &:visual-focus > indicator {
+        outline: var(--focus-outline);
+
+        & > handle {
+            outline: none;
+        }
+    }
+
+    &:disabled > indicator {
+        border-color: var(--aerro-disabled);
+        background-color: transparent;
+
+        & > handle {
+            background-color: var(--aerro-disabled);
+        }
+    }
+}

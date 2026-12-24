@@ -1,0 +1,84 @@
+/*
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ *
+ * Anything one can type in: the bottom edge stands out, and takes the accent with the focus.
+ */
+
+textfield,
+textarea,
+spinbox,
+searchfield
+{
+    padding: 6px 8px 6px 8px;
+    background-color: var(--aerro-view);
+    border: 1px solid var(--aerro-stroke);
+    border-bottom-color: var(--aerro-stroke-strong);
+
+    &:hovered {
+        background-color: var(--aerro-control-hover);
+        border: 1px solid var(--aerro-stroke);
+        border-bottom-color: var(--aerro-stroke-strong);
+    }
+
+    &:active-focus,
+    &:visual-focus {
+        outline: none;
+        background-color: var(--aerro-view);
+        border: 1px solid var(--aerro-stroke);
+        border-bottom: 2px solid var(--aerro-accent);
+    }
+
+    &:disabled {
+        background-color: var(--aerro-control-disabled);
+        border: 1px solid var(--aerro-stroke);
+        color: var(--aerro-disabled);
+    }
+
+    & > .placeholder {
+        color: var(--aerro-secondary);
+    }
+}
+
+/* Those inside a cell or another control bring no frame of their own. */
+textfield.inside-table,
+searchfield.inside-table,
+textfield[shape="no-frame"],
+textarea[shape="no-frame"]
+{
+    border: none;
+}
+
+textarea
+{
+    padding: 6px;
+}
+
+spinbox
+{
+    & > indicator {
+        border: none;
+        background-color: transparent;
+        color: var(--aerro-secondary);
+
+        &:hovered {
+            border: none;
+            background-color: var(--aerro-hover);
+            border-radius: 3px;
+        }
+
+        &:pressed {
+            border: none;
+            background-color: var(--aerro-pressed);
+            border-radius: 3px;
+        }
+
+        &:disabled {
+            color: var(--aerro-disabled);
+        }
+    }
+
+    &.constrained > indicator:hovered,
+    &.constrained > indicator:pressed {
+        icon-color: var(--aerro-text);
+    }
+}

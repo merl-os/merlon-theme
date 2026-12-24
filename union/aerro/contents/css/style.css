@@ -1,0 +1,26 @@
+/*
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ *
+ * Aerro for Union. It is Breeze with other values and some more rules on top: whatever is not
+ * here, or appears in a later version of Union, still looks like Breeze instead of being left
+ * without a style.
+ *
+ * In Union 6.8 the first definition of a variable is the one that counts, for all the files: that
+ * is why the tokens go before Breeze. In CSS it is the last one, so they are also at the end, in
+ * case Union changes. The test "cascade" says which of the two is doing the work.
+ *
+ * The path is absolute because this folder can also be in ~/.local/share, away from Breeze.
+ */
+
+@import "tokens.css";
+@import "/usr/share/union/styles/breeze/contents/css/style.css";
+@import "tokens.css";
+
+@import "buttons.css";
+@import "fields.css";
+@import "checks.css";
+@import "bars.css";
+@import "lists.css";
+@import "tabs.css";
+@import "popups.css";
+@import "surfaces.css";
