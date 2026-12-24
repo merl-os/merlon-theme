@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Monta en una carpeta todo lo que instala Aerro, con las rutas del sistema.
+"""Assembles in a folder everything Aerro installs, with the paths of the system.
 
-    tools/build.py <carpeta>
+    tools/build.py <folder>
 
-Es lo que usan scripts/dev.sh y el paquete. No compila nada: copia el estilo de Union, genera el
-de Plasma (plasma.py) y escribe los temas globales.
+Used by scripts/dev.sh and by the package. It compiles nothing: it copies the Union style, generates the
+Plasma one (plasma.py) and writes the global themes.
 """
 
 import json
@@ -16,8 +16,8 @@ import plasma
 
 ROOT = Path(__file__).resolve().parent.parent
 
-# El tema global reúne lo de Aerro con lo que ya hace plasmacenter-desktop: iconos, decoración de
-# ventanas, fondo, pantalla de bienvenida y barra de tareas.
+# The global theme puts together Aerro and what plasmacenter-desktop already does: icons, window
+# decoration, wallpaper, splash screen and taskbar.
 DEFAULTS = """[kdeglobals][KDE]
 widgetStyle=Union
 unionStyle=aerro

@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# Dibuja las galerías de controles sin abrir nada en el escritorio y comprueba el diálogo.
+# Draws the galleries of controls without opening anything on the desktop, and checks the dialog.
 #
-#   scripts/gallery.sh <carpeta>
+#   scripts/gallery.sh <folder>
 #
-# Deja light.png, dark.png (con -menu) y dialog-*.png. Usa build/root y un $HOME de usar y tirar.
+# Leaves light.png, dark.png (with -menu) and dialog-*.png. Uses build/root and a throwaway $HOME.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -22,8 +22,8 @@ render() { # render <Light|Dark> <prueba> <salida>
   } >"${home}/.config/kdeglobals"
   env -i PATH=/usr/bin LANG="${LANG:-C.UTF-8}" HOME="${home}" DBUS_SESSION_BUS_ADDRESS=disabled: XDG_CURRENT_DESKTOP=KDE \
     QT_QPA_PLATFORM=offscreen QT_QPA_PLATFORMTHEME=kde QT_FORCE_STDERR_LOGGING=1 UNION_DISABLE_STYLE_CACHE=1 \
-    timeout 40 python3 -I "${ROOT}/tests/$2.py" "$3" >"${home}/log" 2>&1 || { echo "FALLO: $2 $1"; cat "${home}/log"; return 1; }
-  # Union cuenta aquí lo que no entiende del CSS, y sigue como si nada.
+    timeout 40 python3 -I "${ROOT}/tests/$2.py" "$3" >"${home}/log" 2>&1 || { echo "FAIL: $2 $1"; cat "${home}/log"; return 1; }
+  # This is where Union says what it does not understand in the CSS, and then carries on.
   ! grep -h 'union\.css' "${home}/log"
 }
 

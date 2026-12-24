@@ -1,16 +1,16 @@
 #!/usr/bin/env bash
-# Ejecuta una orden en una sesión de Plasma desechable con Aerro puesto: KWin virtual, D-Bus
-# privado, sin red ni bus del sistema y con un $HOME en memoria. Nada de lo que se haga dentro
-# llega a la configuración ni al equipo reales.
+# Runs a command in a throwaway Plasma session with Aerro applied: virtual KWin, private D-Bus, no
+# network or system bus, and an in-memory $HOME. Nothing done inside reaches the real settings
+# or the real machine.
 #
-#   scripts/sandbox.sh <carpeta de salida> <orden...>
+#   scripts/sandbox.sh <output folder> <command...>
 #
-# SANDBOX_THEME=org.aerro.dark elige el tema global (de serie, org.aerro.light).
-# Con none no elige ninguno, como una cuenta recién creada.
-# SANDBOX_SCALE=1.7 cambia la escala, y SANDBOX_SIZE, el tamaño en píxeles (1600x900).
-# SANDBOX_ROOT=<carpeta>, con otra copia de Aerro, como la que saca rpmtest.sh de los paquetes.
-# Dentro, el repositorio está en /tmp/app (solo lectura) y la carpeta de salida en /tmp/out. Si al
-# lado está taskmanager ya compilado, se ve en /tmp/taskmanager.
+# SANDBOX_THEME=org.aerro.dark chooses the global theme (org.aerro.light by default).
+# With none it chooses no theme, like an account that has just been created.
+# SANDBOX_SCALE=1.7 changes the scale, and SANDBOX_SIZE the size in pixels (1600x900).
+# SANDBOX_ROOT=<folder>, with another copy of Aerro, such as the one rpmtest.sh takes from the packages.
+# Inside, the repository is at /tmp/app (read only) and the output folder at /tmp/out. If taskmanager
+# is next to this repository and already built, it is at /tmp/taskmanager.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -19,9 +19,9 @@ if [[ "${1:-}" != "--inside" ]]; then
   OUT="$(mkdir -p "$1" && cd "$1" && pwd)"
   shift
   SANDBOX_ROOT="${SANDBOX_ROOT:-${ROOT}/build/root}"
-  [[ -d "${SANDBOX_ROOT}/usr" ]] || { echo "Falta ${SANDBOX_ROOT}: scripts/dev.sh build" >&2; exit 1; }
-  [[ -e /usr/share/plasma/look-and-feel/org.plasmacenter.light ]] || { echo "Falta plasmacenter-desktop en este equipo" >&2; exit 1; }
-  # KWin no arranca sin GPU; las de NVIDIA usan además sus propios nodos.
+  [[ -d "${SANDBOX_ROOT}/usr" ]] || { echo "${SANDBOX_ROOT} is missing: scripts/dev.sh build" >&2; exit 1; }
+  [[ -e /usr/share/plasma/look-and-feel/org.plasmacenter.light ]] || { echo "plasmacenter-desktop is not installed on this machine" >&2; exit 1; }
+  # KWin does not start without a GPU; NVIDIA ones also use nodes of their own.
   gpu=()
   for device in /dev/dri /dev/nvidia*; do
     [[ -e "${device}" ]] && gpu+=(--dev-bind "${device}" "${device}")
@@ -44,20 +44,20 @@ if [[ "${1:-}" != "--inside" ]]; then
 fi
 shift
 
-# Las caídas de aquí dentro no deben llegar al gestor de fallos del escritorio real.
+# Crashes in here must not reach the crash handler of the real desktop.
 ulimit -c 0
 export KDE_DEBUG=1
 chmod 700 "${XDG_RUNTIME_DIR}"
 mkdir -p "${HOME}/.config"
 export XDG_CURRENT_DESKTOP=KDE XDG_SESSION_TYPE=wayland KDE_FULL_SESSION=true KDE_SESSION_VERSION=6
 export QT_FORCE_STDERR_LOGGING=1 LIBGL_ALWAYS_SOFTWARE=1
-# Los servicios que arranca D-Bus (kded, el portal…) heredan este entorno. Sin una plataforma de Qt
-# que funcione abortan, y cada aborto queda en el registro de fallos del equipo real.
+# The services started by D-Bus (kded, the portal…) inherit this environment. Without a working Qt
+# platform they abort, and each abort ends up in the crash log of the real machine.
 DBUS_SESSION_BUS_ADDRESS="$(QT_QPA_PLATFORM=offscreen /tmp/app/build/tools/dbus-daemon --session --fork --print-address --address="unix:path=${XDG_RUNTIME_DIR}/bus")"
 export DBUS_SESSION_BUS_ADDRESS
 
-# El propio startplasma deja las variables de entorno y los valores del tema global, como en un
-# inicio de sesión de verdad; en lugar de KWin encuentra algo que solo apunta el entorno.
+# startplasma itself leaves the environment variables and the values of the global theme, as when you
+# really sign in; instead of KWin it finds something that only writes down the environment.
 mkdir -p /tmp/fake-bin
 printf '#!/bin/sh\nenv | grep -E "^(XDG_CONFIG_DIRS|QSG_)" >/tmp/session-env\nexit 1\n' >/tmp/fake-bin/kwin_wayland_wrapper
 chmod +x /tmp/fake-bin/kwin_wayland_wrapper

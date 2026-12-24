@@ -6,16 +6,16 @@ import org.kde.kirigami as Kirigami
 /** Every QtQuick control in a window, some of them in more than one state. */
 Kirigami.ApplicationWindow {
     id: window
-    title: "Galería de QML: " + (control.background?.toString() ?? "").replace(/_QML.*/, "")
+    title: "QML gallery: " + (control.background?.toString() ?? "").replace(/_QML.*/, "")
     width: 1000
     height: 720
     visible: true
 
     pageStack.initialPage: Kirigami.Page {
-        title: "Controles"
+        title: "Controls"
         actions: [
-            Kirigami.Action { text: "Nuevo"; icon.name: "document-new" },
-            Kirigami.Action { text: "Buscar"; icon.name: "edit-find" }
+            Kirigami.Action { text: "New"; icon.name: "document-new" },
+            Kirigami.Action { text: "Search"; icon.name: "edit-find" }
         ]
 
         RowLayout {
@@ -28,35 +28,35 @@ Kirigami.ApplicationWindow {
 
                 RowLayout {
                     QQC2.Button { id: control; text: "Normal" }
-                    QQC2.Button { text: "Resaltado"; highlighted: true }
-                    QQC2.Button { text: "Pulsado"; checkable: true; checked: true }
-                    QQC2.Button { text: "Apagado"; enabled: false }
+                    QQC2.Button { text: "Highlighted"; highlighted: true }
+                    QQC2.Button { text: "Pressed"; checkable: true; checked: true }
+                    QQC2.Button { text: "Disabled"; enabled: false }
                 }
                 RowLayout {
-                    QQC2.ToolButton { text: "Barra"; icon.name: "view-grid" }
-                    QQC2.ToolButton { text: "Elegido"; checkable: true; checked: true }
-                    QQC2.Button { text: "Plano"; flat: true }
+                    QQC2.ToolButton { text: "Bar"; icon.name: "view-grid" }
+                    QQC2.ToolButton { text: "Selected"; checkable: true; checked: true }
+                    QQC2.Button { text: "Flat"; flat: true }
                     QQC2.RoundButton { icon.name: "list-add" }
                 }
-                QQC2.TextField { Layout.fillWidth: true; text: "Con el foco"; focus: true }
-                QQC2.TextField { Layout.fillWidth: true; placeholderText: "Buscar…" }
-                QQC2.ComboBox { Layout.fillWidth: true; model: ["Primera opción", "Segunda"] }
+                QQC2.TextField { Layout.fillWidth: true; text: "Focused"; focus: true }
+                QQC2.TextField { Layout.fillWidth: true; placeholderText: "Search…" }
+                QQC2.ComboBox { Layout.fillWidth: true; model: ["First option", "Second"] }
                 QQC2.SpinBox { value: 42 }
-                QQC2.CheckBox { text: "Sin marcar" }
-                QQC2.CheckBox { text: "Marcada"; checked: true }
-                QQC2.CheckBox { text: "Parcial"; tristate: true; checkState: Qt.PartiallyChecked }
+                QQC2.CheckBox { text: "Unchecked" }
+                QQC2.CheckBox { text: "Checked"; checked: true }
+                QQC2.CheckBox { text: "Partial"; tristate: true; checkState: Qt.PartiallyChecked }
                 RowLayout {
-                    QQC2.RadioButton { text: "Una"; checked: true }
-                    QQC2.RadioButton { text: "Otra" }
+                    QQC2.RadioButton { text: "One"; checked: true }
+                    QQC2.RadioButton { text: "Another" }
                 }
                 RowLayout {
-                    QQC2.Switch { text: "Encendido"; checked: true }
-                    QQC2.Switch { text: "Apagado" }
-                    QQC2.Switch { text: "Sin uso"; checked: true; enabled: false }
+                    QQC2.Switch { text: "On"; checked: true }
+                    QQC2.Switch { text: "Disabled" }
+                    QQC2.Switch { text: "Disabled"; checked: true; enabled: false }
                 }
                 QQC2.Slider { Layout.fillWidth: true; value: 0.4 }
                 QQC2.ProgressBar { Layout.fillWidth: true; value: 0.6 }
-                Kirigami.InlineMessage { Layout.fillWidth: true; visible: true; text: "Un aviso dentro de la página" }
+                Kirigami.InlineMessage { Layout.fillWidth: true; visible: true; text: "A message inside the page" }
             }
             ColumnLayout {
                 Layout.fillWidth: true
@@ -65,7 +65,7 @@ Kirigami.ApplicationWindow {
                 QQC2.TabBar {
                     Layout.fillWidth: true
                     QQC2.TabButton { text: "General" }
-                    QQC2.TabButton { text: "Avanzado" }
+                    QQC2.TabButton { text: "Advanced" }
                 }
                 QQC2.ScrollView {
                     Layout.fillWidth: true
@@ -78,7 +78,7 @@ Kirigami.ApplicationWindow {
                         delegate: QQC2.ItemDelegate {
                             required property int index
                             width: ListView.view.width
-                            text: "Elemento " + index
+                            text: "Item " + index
                             icon.name: "folder"
                             highlighted: ListView.isCurrentItem
                         }
@@ -89,19 +89,19 @@ Kirigami.ApplicationWindow {
                     id: own
                     Layout.fillWidth: true
                     highlighted: true
-                    text: "Texto propio elegido"
+                    text: "Own text, selected"
                     contentItem: Kirigami.TitleSubtitle {
                         title: own.text
-                        subtitle: "También debe leerse sin el foco"
+                        subtitle: "It must also be readable without focus"
                         selected: own.highlighted
                     }
                 }
                 QQC2.GroupBox {
                     Layout.fillWidth: true
-                    title: "Grupo"
-                    QQC2.CheckBox { text: "Opción" }
+                    title: "Group"
+                    QQC2.CheckBox { text: "Option" }
                 }
-                Kirigami.Chip { text: "Etiqueta" }
+                Kirigami.Chip { text: "Label" }
             }
         }
     }

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Abre gallery.qml con el estilo de QML que ponga Plasma, sin fijar ninguno."""
+"""Opens gallery.qml with the QML style Plasma sets, without forcing any."""
 
 import sys
 from pathlib import Path

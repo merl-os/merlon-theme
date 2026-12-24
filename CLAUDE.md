@@ -1,61 +1,61 @@
 # Aerro
 
-Tema de Plasma 6.8 con el aspecto de Windows 11. Hermano de `../merlon-control-panel` y `../merlon-taskmanager`.
+A theme for Plasma 6.8 with the look of Windows 11. A sibling of `../merlon-control-panel` and `../merlon-taskmanager`.
 
-## Órdenes
+## Commands
 
-- `scripts/dev.sh test` — monta `build/root` y pasa las pruebas (1 s). No toca la sesión.
-- `scripts/gallery.sh <carpeta>` — dibuja los controles sin abrir ventanas.
-- `scripts/desktop.sh <carpeta>` — sesión desechable de Plasma y capturas (~25 s).
-  `DESKTOP_PARTS=shell|apps|more` hace una parte; `DESKTOP_APPS="/ruta/programa"` añade programas.
-- `scripts/dev.sh rpm` y `scripts/rpmtest.sh <carpeta>` — paquetes y su comprobación.
-- `scripts/kinoite.sh` — las pruebas y las dependencias en la imagen de Kinoite; es lo que pasa la CI.
+- `scripts/dev.sh test` — assembles `build/root` and runs the tests (1 s). Does not touch the session.
+- `scripts/gallery.sh <folder>` — draws the controls without opening windows.
+- `scripts/desktop.sh <folder>` — a throwaway Plasma session and its screenshots (~25 s).
+  `DESKTOP_PARTS=shell|apps|more` does one part; `DESKTOP_APPS="/path/to/program"` adds programs.
+- `scripts/dev.sh rpm` and `scripts/rpmtest.sh <folder>` — the packages and their checks.
+- `scripts/kinoite.sh` — the tests and the dependencies on the Kinoite image; this is what CI runs.
 
-`dev.sh build`, `test` e `install` vuelven a montar `build/root`: no los lances mientras haya una
-sesión de `sandbox.sh` abierta, porque la usa y pasaría a verse con Brisa.
+`dev.sh build`, `test` and `install` assemble `build/root` again: do not run them while a `sandbox.sh` session is open,
+because it uses that folder and would go back to Breeze.
 
-No abras más de cuatro sesiones de `sandbox.sh` a la vez, contando las de los proyectos hermanos. Con
-más se han caído en el mismo segundo `plasmashell`, `kwin_wayland`, `plasmacenter` y la galería de
-QML, con y sin Aerro. En la galería el fallo fue en `libnvidia-eglcore.so`; en los demás se supone,
-porque `plasmashell` cayó en el mismo hilo de dibujo. Ante una caída, repite primero esa parte sola.
+Do not open more than four `sandbox.sh` sessions at once, counting those of the sibling projects. With more,
+`plasmashell`, `kwin_wayland`, `plasmacenter` and the QML gallery have crashed within the same second, with and without
+Aerro. In the gallery the fault was in `libnvidia-eglcore.so`; for the others it is an assumption, as `plasmashell` crashed in
+the same drawing thread. After a crash, first repeat that part alone.
 
-## Reglas
+## Rules
 
-- Los cambios de aspecto se prueban en `sandbox.sh`, nunca en la sesión del usuario. `apply`,
-  `unapply` e `install` solo si lo pide.
-- Código, comentarios del CSS y textos de origen, en inglés; guiones, pruebas y documentación, en español.
-- Nada de Microsoft: ni dibujos, ni fuentes, ni marcas.
-- Sin colores fijos: todo sale del esquema de KDE para que siga el modo oscuro y el acento.
+- Changes in the look are tested in `sandbox.sh`, never in the user's session. `apply`, `unapply` and `install` only when
+  they ask for it.
+- Everything in the repository is in English: code, comments, documentation, scripts and commit messages.
+- Nothing from Microsoft: no artwork, fonts or trademarks.
+- No fixed colours: everything comes from the KDE colour scheme, so that it follows dark mode and the accent.
 
-## Union (el CSS)
+## Union (the CSS)
 
-No es CSS de navegador. Lo comprobado con la 6.8.4:
+It is not browser CSS. What has been checked with 6.8.4:
 
-- El estilo se elige con `widgetStyle=Union` y `unionStyle=aerro`, los dos en `[KDE]` de kdeglobals.
-  `plasma-apply-lookandfeel` no conoce `unionStyle`: lo ponen `config/zz-aerro.sh` o `dev.sh apply`.
-- En las variables gana la **primera** definición; en las reglas, la última. Por eso `tokens.css` se
-  importa antes y después de Brisa.
-- `padding`, `margin` e `inset` con dos valores son «horizontal, vertical», al revés que en CSS.
-  Se escriben siempre con cuatro.
-- No hay gradientes, `calc()`, transiciones ni `background-image: none` (para eso está `blank.svg`).
-- Las imágenes se dibujan a 1x y se estiran: a escala 1,7 un círculo sale octogonal. Los puntos y
-  tiradores se hacen con bordes. `SANDBOX_SCALE=1.7 SANDBOX_SIZE=3840x2160` lo enseña.
-- Si no entiende un fichero vuelve a Brisa sin avisar en pantalla. El error sale por stderr, con
-  `union.css`; `gallery.sh` y `desktop.sh` lo buscan.
-- El selector de descendiente no llega a través de pestañas, pilas o zonas desplazables. Una
-  excepción como «salvo en los diálogos» falla dentro de ellas: se enumera dónde **sí** se aplica
-  algo, para que lo que se escape quede como un control normal (`buttons.css`, `lists.css`).
-- En un `QDialog`, `:highlighted` vale para todos los botones.
-- Lo elegido lleva el acento también en ventanas sin foco. Por eso los esquemas de `colors/` son los de
-  PlasmaCenter con `ChangeSelectionColor=false`: si aquellos cambian, hay que volver a copiarlos.
-- Un `inset` con un lado a 0 hace desaparecer los separadores de menú en QtWidgets.
-- `UNION_STYLE_NAME=aerro union-ruleinspector --type Button` enseña lo que resuelve. Su `--style`
-  no carga el estilo. `UNION_DISABLE_STYLE_CACHE=1` al probar.
+- The style is chosen with `widgetStyle=Union` and `unionStyle=aerro`, both under `[KDE]` in kdeglobals.
+  `plasma-apply-lookandfeel` does not know about `unionStyle`: `config/zz-aerro.sh` or `dev.sh apply` set it.
+- For variables the **first** definition wins; for rules, the last. That is why `tokens.css` is imported before and
+  after Breeze.
+- `padding`, `margin` and `inset` with two values are “horizontal, vertical”, the other way round from CSS. Always
+  write all four.
+- There are no gradients, `calc()`, transitions or `background-image: none` (that is what `blank.svg` is for).
+- Images are drawn at 1x and stretched: at a scale of 1.7 a circle comes out octagonal. Dots and handles are made with
+  borders. `SANDBOX_SCALE=1.7 SANDBOX_SIZE=3840x2160` shows it.
+- If it does not understand a file it goes back to Breeze without showing anything. The error goes to stderr, with
+  `union.css`; `gallery.sh` and `desktop.sh` look for it.
+- The descendant selector does not reach through tabs, stacks or scroll areas. An exception such as “except in dialogs”
+  fails inside them: list where something **does** apply, so that whatever slips through is left as a normal
+  control (`buttons.css`, `lists.css`).
+- In a `QDialog`, `:highlighted` matches every button.
+- The selection has the accent in unfocused windows too. That is why the schemes in `colors/` are those of PlasmaCenter with
+  `ChangeSelectionColor=false`: if those change, copy them again.
+- An `inset` with one side at 0 makes menu separators disappear in QtWidgets.
+- `UNION_STYLE_NAME=aerro union-ruleinspector --type Button` shows what it resolves to. Its `--style` does not load the
+  style. Use `UNION_DISABLE_STYLE_CACHE=1` when testing.
 
-## Estilo de Plasma (`tools/plasma.py`)
+## Plasma style (`tools/plasma.py`)
 
-- Hereda de Brisa por ficheros enteros. Si un SVG existe, lo que le falte no se dibuja:
-  `test_nothing_of_breeze_is_missing` lo compara con el de serie.
-- No puede heredar del de `plasmacenter`, así que sus superficies están copiadas aquí.
-- `widgets/background` lleva las piezas `blurred` y `blurred-mask`: con ellas, Plasma desenfoca el
-  fondo de pantalla detrás de los widgets.
+- It inherits from Breeze by whole files. If an SVG exists, whatever it lacks is not drawn:
+  `test_nothing_of_breeze_is_missing` compares it with the default one.
+- It cannot inherit from that of `plasmacenter`, so its surfaces are copied here.
+- `widgets/background` has the `blurred` and `blurred-mask` pieces: with them, Plasma blurs the wallpaper behind the
+  widgets.

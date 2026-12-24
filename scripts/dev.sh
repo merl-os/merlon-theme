@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# Monta, prueba, instala y empaqueta Aerro. No hay nada que compilar.
+# Assembles, tests, installs and packages Aerro. There is nothing to compile.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 IMAGE="localhost/aerro-theme-devcontainer:f45"
 STAGE="${ROOT}/build/root"
 DATA="${XDG_DATA_HOME:-${HOME}/.local/share}"
-# Lo que se instala en la carpeta del usuario: cada cosa es solo de Aerro.
+# What gets installed in the user's folder: each of these belongs to Aerro only.
 FOLDERS=(color-schemes/AerroLight.colors color-schemes/AerroDark.colors union/styles/aerro plasma/desktoptheme/aerro plasma/look-and-feel/org.aerro.light plasma/look-and-feel/org.aerro.dark)
 export PYTHONDONTWRITEBYTECODE=1
 
@@ -19,7 +19,7 @@ in_container() {
 build_image() { podman build -t "${IMAGE}" -f "${ROOT}/.devcontainer/Containerfile" "${ROOT}/.devcontainer"; }
 build() {
   python3 "${ROOT}/tools/build.py" "${STAGE}"
-  # sandbox.sh lo usa en el host, que puede no tenerlo.
+  # sandbox.sh uses it on the host, which may not have it.
   [[ -x "${ROOT}/build/tools/dbus-daemon" ]] || in_container install -D /usr/bin/dbus-daemon build/tools/dbus-daemon
 }
 
@@ -44,28 +44,28 @@ case "${cmd}" in
       cp -r "${STAGE}/usr/share/${folder}" "${DATA}/${folder}"
       echo "${DATA}/${folder}"
     done
-    echo "Para ponértelo: scripts/dev.sh apply light   (o dark)" ;;
+    echo "To apply it: scripts/dev.sh apply light   (or dark)" ;;
   uninstall)
     if [[ "$(kreadconfig6 --file kdeglobals --group KDE --key unionStyle)" == aerro && ! -d /usr/share/union/styles/aerro ]]; then
-      echo "Aerro está puesto: primero scripts/dev.sh unapply" >&2
+      echo "Aerro is in use: run scripts/dev.sh unapply first" >&2
       exit 1
     fi
     for folder in "${FOLDERS[@]}"; do rm -rf "${DATA:?}/${folder}"; done ;;
   apply)
     variant="${1:-light}"
-    [[ "${variant}" =~ ^(light|dark)$ ]] || { echo "Uso: scripts/dev.sh apply light|dark" >&2; exit 1; }
-    [[ -d "${DATA}/union/styles/aerro" || -d /usr/share/union/styles/aerro ]] || { echo "Falta instalarlo: scripts/dev.sh install" >&2; exit 1; }
-    # plasma-apply-lookandfeel no conoce unionStyle. Va antes, para que las aplicaciones lo
-    # encuentren cuando reciban el aviso de que ha cambiado el estilo.
+    [[ "${variant}" =~ ^(light|dark)$ ]] || { echo "Usage: scripts/dev.sh apply light|dark" >&2; exit 1; }
+    [[ -d "${DATA}/union/styles/aerro" || -d /usr/share/union/styles/aerro ]] || { echo "Install it first: scripts/dev.sh install" >&2; exit 1; }
+    # plasma-apply-lookandfeel does not know about unionStyle. It goes first, so that apps
+    # find it when they are told that the style has changed.
     kwriteconfig6 --file kdeglobals --group KDE --key unionStyle aerro
-    # Sin --resetLayout: el panel y los widgets se quedan como estén.
+    # No --resetLayout: the panel and the widgets stay as they are.
     plasma-apply-lookandfeel --apply "org.aerro.${variant}" ;;
   unapply)
-    # Vuelve al tema de PlasmaCenter, o al que se diga.
+    # Goes back to the PlasmaCenter theme, or to the one given.
     plasma-apply-lookandfeel --apply "${1:-org.plasmacenter.light}"
     kwriteconfig6 --file kdeglobals --group KDE --key unionStyle --delete ;;
   rpm)
-    # Deja los paquetes en build/rpm/RPMS/noarch.
+    # Leaves the packages in build/rpm/RPMS/noarch.
     in_container bash -c '
       set -e
       version=$(rpmspec -q --srpm --qf "%{version}" packaging/aerro-theme.spec)
@@ -75,14 +75,14 @@ case "${cmd}" in
     find "${ROOT}/build/rpm" -name '*.rpm' ;;
   *)
     cat <<'HELP'
-scripts/dev.sh image             crea la imagen con la que se empaqueta
-scripts/dev.sh build             monta en build/root lo que se instala
-scripts/dev.sh test              monta y pasa las pruebas (no toca la sesión)
-scripts/dev.sh install           instala en ~/.local/share, sin aplicarlo
-scripts/dev.sh apply light|dark  lo pone en esta sesión
-scripts/dev.sh unapply [tema]    vuelve a org.plasmacenter.light, o al tema que se diga
-scripts/dev.sh uninstall         lo quita de ~/.local/share
-scripts/dev.sh rpm               crea los paquetes en build/rpm
+scripts/dev.sh image             build the image used for packaging
+scripts/dev.sh build             assemble in build/root what gets installed
+scripts/dev.sh test              assemble and run the tests (does not touch the session)
+scripts/dev.sh install           install in ~/.local/share, without applying it
+scripts/dev.sh apply light|dark  use it in this session
+scripts/dev.sh unapply [theme]   go back to org.plasmacenter.light, or to the given theme
+scripts/dev.sh uninstall         remove it from ~/.local/share
+scripts/dev.sh rpm               build the packages in build/rpm
 HELP
     ;;
 esac

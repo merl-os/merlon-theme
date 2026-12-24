@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""El estilo de Plasma: paneles, barra de tareas, widgets y los controles de dentro.
+"""The Plasma style: panels, taskbar, widgets and the controls inside them.
 
-    tools/plasma.py <carpeta de salida>
+    tools/plasma.py <output folder>
 
-Cada superficie es un marco de KSvg: nueve piezas de nombre fijo, que se estiran. Los colores son
-clases del esquema del usuario (ColorScheme-*), así que el mismo dibujo vale para claro y oscuro y
-sigue el color de acento. Lo que no está aquí lo pone Brisa, fichero a fichero: si un SVG existe,
-tiene que llevar todas las piezas que se usen de él.
+Each surface is a KSvg frame: nine pieces with fixed names, which are stretched. Colours are classes of
+the user's colour scheme (ColorScheme-*), so the same drawing works in light and dark and follows the
+accent colour. Breeze provides whatever is not here, file by file: if an SVG exists, it has to have
+every piece of it that is used.
 
-La base (marcos, sombras y barra de tareas) viene de distro/tools/theme.py de PlasmaCenter.
+The base (frames, shadows and taskbar) comes from distro/tools/theme.py in PlasmaCenter.
 """
 
 import json
@@ -16,7 +16,7 @@ import sys
 from pathlib import Path
 
 VERSION = "0.1.0"
-SHADOW = 20  # lo que sobresale la sombra de menús, paneles emergentes y widgets
+SHADOW = 20  # how far the shadow of menus, popups and widgets reaches
 CSS = """<style id="current-color-scheme" type="text/css">
 .ColorScheme-Text { color:#1b1b1b; }
 .ColorScheme-Background { color:#f3f3f3; }
@@ -45,7 +45,7 @@ def circle_line(cls: str, opacity: float, center: float, radius: float, width: f
 
 
 def corner_flips(n: float) -> dict[str, str]:
-    """Las cuatro esquinas son la de arriba a la izquierda, volteada."""
+    """All four corners are the top left one, mirrored."""
     return {
         "topleft": "translate(0 0)",
         "topright": f"translate({n} 0) scale(-1 1)",
@@ -55,14 +55,14 @@ def corner_flips(n: float) -> dict[str, str]:
 
 
 class Sheet:
-    """Un SVG con todas las piezas de un fichero, una debajo de otra."""
+    """An SVG with all the pieces of a file, one below the other."""
 
     def __init__(self) -> None:
         self.items: list[str] = [CSS]
         self.y = 0.0
 
     def place(self, ident: str, width: float, height: float, body: str = "") -> None:
-        """Una pieza dibujada desde (0, 0); el rectángulo transparente fija su tamaño."""
+        """A piece drawn from (0, 0); the transparent rectangle sets its size."""
         self.items.append(
             f'<g id="{ident}" transform="translate(0 {self.y:g})">'
             f'<rect width="{width:g}" height="{height:g}" fill="#000" fill-opacity="0"/>{body}</g>'
@@ -80,7 +80,7 @@ class Sheet:
             self.hint(f"{prefix}hint-{side}-{kind}", value, 10)
 
     def frame(self, prefix: str, layers: list[tuple], corner: int = 8, center: int = 16, bottom: str = "") -> None:
-        """Relleno de esquinas redondas. Cada capa: (clase, opacidad, radio, margen hacia dentro)."""
+        """A fill with rounded corners. Each layer: (class, opacity, radius, inward margin)."""
         n, m = corner, center
         for name, flip in corner_flips(n).items():
             body = "".join(paint(c, o, f"M{i} {i + r}A{r} {r} 0 0 1 {i + r} {i}H{n}V{n}H{i}Z") for c, o, r, i in layers)
@@ -93,16 +93,16 @@ class Sheet:
 
     def bordered(self, prefix: str, fills: list[tuple], radius: int, line: float, cls: str = "Text", width: float = 1,
                  under: tuple | None = None) -> None:  # fmt: skip
-        """Fondo (capas de clase y opacidad) con una línea alrededor.
+        """A background (layers of class and opacity) with a line around it.
 
-        `under` es una línea más marcada en el borde de abajo: (clase, opacidad, grosor).
+        `under` is a stronger line on the bottom edge: (class, opacity, thickness).
         """
         n, m, r, w = 8, 16, radius, width
         q = max(r - w, 0)
         ring = f"M0 {r}A{r} {r} 0 0 1 {r} 0H{n}V{w}H{r}A{q} {q} 0 0 0 {w} {r}V{n}H0Z" if r else f"M0 0H{n}V{w}H{w}V{n}H0Z"
         area = f"M0 {r}A{r} {r} 0 0 1 {r} 0H{n}V{n}H0Z" if r else f"M0 0H{n}V{n}H0Z"
         fill = lambda path: "".join(paint(c, o, path) for c, o in fills)  # noqa: E731
-        # La parte de la esquina que queda por debajo de la altura de la línea.
+        # The part of the corner that is below the height of the line.
         low = ""
         if under:
             c, o, t = under
@@ -119,7 +119,7 @@ class Sheet:
         self.place(f"{prefix}center", m, m, fill(f"M0 0H{m}V{m}H0Z"))
 
     def shadow(self, radius: int, strength: float, size: int = SHADOW, prefix: str = "shadow-", kind: str = "margin") -> None:
-        """Sombra que se difumina hacia fuera; por debajo de la superficie no hay nada, que puede ser translúcida."""
+        """A shadow that fades outwards; there is nothing below the surface, which may be translucent."""
         n, m = size + radius, 16
         fade = lambda t: strength * (1 - t) ** 2.4  # noqa: E731
         steps = [i / 10 for i in range(11)]
@@ -167,7 +167,7 @@ def surface(radius: int, opacity: float, margin: int, line: float = 0.12) -> She
 
 
 def panel(opacity: float) -> Sheet:
-    """La barra de tareas. Con 48 px de alto quedan 40 para los botones."""
+    """The taskbar. At 48 px high it leaves 40 for the buttons."""
     sheet = Sheet()
     sheet.bordered("", [("Background", opacity)], 0, 0.10)
     sheet.margins("", 4, 4, 4, 4)
@@ -179,8 +179,8 @@ def panel(opacity: float) -> Sheet:
 
 
 def widget_background(opacity: float, blurred: bool) -> Sheet:
-    """Tarjeta de un widget del escritorio. Las piezas `blurred` son las del acrílico: Plasma
-    desenfoca el fondo de pantalla con la forma de `blurred-mask` y pone encima `blurred`."""
+    """The card of a desktop widget. The `blurred` pieces are those of the acrylic: Plasma blurs the
+    wallpaper with the shape of `blurred-mask` and puts `blurred` on top."""
     sheet = Sheet()
     sheet.bordered("", [("Background", opacity)], 8, 0.12)
     sheet.margins("", 12, 12, 12, 12)
@@ -194,11 +194,11 @@ def widget_background(opacity: float, blurred: bool) -> Sheet:
 
 
 def headings() -> Sheet:
-    """Cabecera y pie de los paneles emergentes: sin fondo la primera, algo más oscuro el segundo."""
+    """Header and footer of popups: no background for the first, a bit darker for the second."""
     sheet = Sheet()
     sheet.hint("hint-stretch-borders")
     sheet.frame("header-", [("Text", 0, 0, 0)])
-    # Llega a los bordes de la ventana: solo son redondas las esquinas de abajo.
+    # It reaches the edges of the window: only the bottom corners are round.
     for name, flip in corner_flips(8).items():
         path = "M0 7A7 7 0 0 1 7 0H8V8H0Z" if name.startswith("bottom") else "M0 0H8V8H0Z"
         sheet.place(f"footer-{name}", 8, 8, f'<g transform="{flip}">{paint("Text", 0.04, path)}</g>')
@@ -232,16 +232,16 @@ def lines() -> Sheet:
     return sheet
 
 
-# --- Barra de tareas ----------------------------------------------------------------------
+# --- Taskbar ------------------------------------------------------------------------------
 
 
 def tasks() -> Sheet:
-    """Botones de la barra: recuadro con 4 px libres arriba y abajo y, dentro, la rayita de «abierto»."""
+    """Taskbar buttons: a box with 4 px free above and below and, inside, the small line for "open"."""
     sheet = Sheet()
     sheet.hint("hint-stretch-borders", 4, 4)
-    corner, center, gap = 12, 24, 4  # 12 + 24 + 12: con un botón de 48 px no se estira nada
+    corner, center, gap = 12, 24, 4  # 12 + 24 + 12: nothing is stretched with a 48 px button
     plain = [("Text", 0, 4, gap)]
-    # Blanco sobre claro y gris claro sobre oscuro: el fondo de las listas vale para los dos.
+    # White on light and light grey on dark: the background of lists works for both.
     over = [("Text", 0.05, 5, gap - 0.5), ("ViewBackground", 0.55, 4, gap)]
     active = [("Text", 0.07, 5, gap - 0.5), ("ViewBackground", 0.8, 4, gap)]
 
@@ -257,18 +257,18 @@ def tasks() -> Sheet:
         "attention": ([("NeutralText", 0.25, 4, gap)], pill(16, "NeutralText", 1)),
         "attention-hover": ([("NeutralText", 0.35, 4, gap)], pill(16, "NeutralText", 1)),
     }  # fmt: skip
-    # Los lanzadores piden primero la pieza de su lado. «hover» a secas la usan los botones de
-    # PlasmaCenter (Inicio, ajustes rápidos), que ya miden 40 px: llega hasta el borde.
+    # Launchers ask first for the piece of their side. Plain "hover" is used by the PlasmaCenter
+    # buttons (Start, quick settings), which are already 40 px: it reaches the edge.
     for side in ("south", "north", "west", "east", "launcher"):
         states[f"{side}-hover"] = states["hover"]
     states["hover"] = ([(cls, opacity, radius, inset - gap + 0.5) for cls, opacity, radius, inset in over], "")
     for name, (layers, bottom) in states.items():
         sheet.frame(f"{name}-", layers, corner=corner, center=center, bottom=bottom)
-        # Plasma solo usa sus tamaños de icono (22, 32, 48…): con estos márgenes sale a 32 en barras de
-        # 48 a 55 px. Un poco arriba, porque la rayita también pesa.
-        # Los lados son la separación entre iconos: 4 px, que se suman al alto de la barra.
+        # Plasma only uses its own icon sizes (22, 32, 48…): with these margins it is 32 in taskbars
+        # from 48 to 55 px. Slightly up, because the small line has some weight too.
+        # The sides are the space between icons: 4 px, added to the height of the taskbar.
         sheet.margins(f"{name}-", 3, 2, 5, 2)
-    # Tan ancho como lo que lleve hecho, así que las esquinas tienen que caber en muy poco.
+    # As wide as the progress so far, so the corners have to fit in very little.
     line = '<rect class="ColorScheme-PositiveText" fill="currentColor" width="16" height="3"/>'
     sheet.frame("progress-", [("PositiveText", 0.12, 2, 0)], corner=3, bottom=line)
     for side in ("top", "bottom", "left", "right"):
@@ -277,7 +277,7 @@ def tasks() -> Sheet:
 
 
 def pager() -> Sheet:
-    """Escritorios virtuales: el actual, con el acento."""
+    """Virtual desktops: the current one, in the accent colour."""
     sheet = Sheet()
     sheet.bordered("normal-", [("Text", 0.05)], 3, 0.18)
     sheet.bordered("hover-", [("Text", 0.10)], 3, 0.30)
@@ -285,14 +285,14 @@ def pager() -> Sheet:
     return sheet
 
 
-# --- Listas, pestañas y menús -------------------------------------------------------------
+# --- Lists, tabs and menus ----------------------------------------------------------------
 
 
 def tabs() -> Sheet:
-    """Pestaña elegida y, con el mismo dibujo, el botón del panel que tiene algo abierto."""
+    """The chosen tab and, with the same drawing, the panel button that has something open."""
     sheet = Sheet()
     sheet.hint("hint-stretch-borders", 4, 4)
-    n, m, r, gap = 8, 16, 4, 4  # el recuadro deja `gap` arriba y abajo, donde el panel tiene su margen
+    n, m, r, gap = 8, 16, 4, 4  # the box leaves `gap` above and below, where the panel has its margin
     show = lambda path: paint("Text", 0.08, path)  # noqa: E731
     for side in ("north-", "south-", "west-", "east-", ""):
         x, y = (0, gap) if side not in ("west-", "east-") else (gap, 0)
@@ -310,7 +310,7 @@ def tabs() -> Sheet:
 
 
 def rows(states: dict[str, float], top: float, side: float) -> Sheet:
-    """Filas de listas y menús: recuadro redondeado, más oscuro cuanto más elegida."""
+    """Rows of lists and menus: a rounded box, darker the more chosen it is."""
     sheet = Sheet()
     sheet.hint("hint-tile-center")
     for name, opacity in states.items():
@@ -329,7 +329,7 @@ def list_items() -> Sheet:
 
 
 def button() -> Sheet:
-    """`hover`, `focus` y `pressed` se dibujan encima de `normal`; los de `toolbutton`, solos."""
+    """`hover`, `focus` and `pressed` are drawn on top of `normal`; those of `toolbutton`, alone."""
     sheet = Sheet()
     sheet.hint("hint-stretch-borders")
     sheet.bordered("normal-", [("ButtonBackground", 1)], 4, 0.12, under=("Text", 0.10, 1))
@@ -345,7 +345,7 @@ def button() -> Sheet:
 
 
 def round_button() -> Sheet:
-    """Botones redondos. Hay un dibujo por tamaño para que las líneas caigan en su píxel."""
+    """Round buttons. There is one drawing per size so that the lines fall on their pixel."""
     sheet = Sheet()
     for prefix, size in (("", 32), ("16-16-", 16), ("22-22-", 22), ("24-24-", 24)):
         c = size / 2
@@ -358,7 +358,7 @@ def round_button() -> Sheet:
 
 
 def field() -> Sheet:
-    """Campo de texto: el borde de abajo destaca, y con el foco es del color de acento."""
+    """Text field: the bottom edge stands out, and has the accent colour when focused."""
     sheet = Sheet()
     sheet.hint("hint-tile-center", 2, 2)
     sheet.hint("hint-focus-over-base", 2, 2)
@@ -373,7 +373,7 @@ def field() -> Sheet:
 
 
 def switch() -> Sheet:
-    """Interruptor de 40 x 20. El tirador mide lo que la barra para que quede margen a los lados."""
+    """A 40 x 20 switch. The handle is as tall as the bar so that there is a margin at the sides."""
     sheet = Sheet()
     sheet.hint("hint-stretch-borders", 4, 4)
     sheet.hint("hint-bar-size", 40, 20)
@@ -389,7 +389,7 @@ def switch() -> Sheet:
     sheet.place("active-center", 16, 20, paint("Highlight", 1, "M0 0H16V20H0Z"))
     sheet.place("handle", 20, 20, disc("Text", 0.65, 10, 6))
     sheet.place("handle-active", 20, 20, disc("HighlightedText", 1, 10, 6))
-    # Plasma usa los dos de abajo tanto encendido como apagado: con borde se ven sobre ambos.
+    # Plasma uses the bottom two both on and off: with a border they are visible on either.
     for name, radius in (("handle-hover", 7), ("handle-pressed", 7.5)):
         sheet.place(name, 20, 20, disc("ViewBackground", 1, 10, radius) + circle_line("Text", 0.45, 10, radius - 0.5))
     sheet.place("handle-focus", 24, 24, circle_line("Text", 0.9, 12, 10, 2))
@@ -398,7 +398,7 @@ def switch() -> Sheet:
 
 
 def slider() -> Sheet:
-    """Carril fino, lleno de acento hasta el tirador: un disco con un punto dentro que crece."""
+    """A thin track, filled with the accent up to the handle: a disc with a dot inside that grows."""
     sheet = Sheet()
     sheet.hint("hint-stretch-borders")
     sheet.hint("hint-handle-size", 20, 20)
@@ -426,7 +426,7 @@ def radio() -> Sheet:
 
 
 def checkmarks() -> Sheet:
-    """La marca trae su propio fondo de acento, porque debajo Plasma dibuja un botón corriente."""
+    """The check mark brings its own accent background, because Plasma draws an ordinary button below."""
     sheet = Sheet()
     mark = '<path class="ColorScheme-HighlightedText" d="M4 8.3 6.8 11 12 5.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>'
     sheet.place("checkbox", 16, 16, paint("Highlight", 1, "M0 4A4 4 0 0 1 4 0H12A4 4 0 0 1 16 4V12A4 4 0 0 1 12 16H4A4 4 0 0 1 0 12Z") + mark)

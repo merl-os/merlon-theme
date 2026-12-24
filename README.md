@@ -1,75 +1,83 @@
-# Aerro
+# Merlon Theme (Aerro)
 
-Tema de Plasma con el aspecto de Windows 11: ventanas y aplicaciones, widgets y barra de tareas.
-Completa a [PlasmaCenter](../merlon-control-panel) (ajustes, decoración de ventanas, iconos, menú Inicio) y
-al [administrador de tareas](../merlon-taskmanager).
+[![CI](https://github.com/merl-os/merlon-theme/actions/workflows/ci.yml/badge.svg)](https://github.com/merl-os/merlon-theme/actions/workflows/ci.yml)
 
-| Parte | Qué cambia | Dónde está |
+Aerro is a Plasma theme with the look of Windows 11: windows and apps, widgets and taskbar. It is the default
+look of [MerlOS](https://github.com/merl-os/merlon-os), together with the
+[Merlon Control Panel](https://github.com/merl-os/merlon-control-panel) (settings, window decoration, icons, Start menu)
+and the [Merlon Task Manager](https://github.com/merl-os/merlon-taskmanager).
+
+![The same controls in light and dark](docs/screenshot.png)
+
+| Part | What it changes | Where it is |
 | --- | --- | --- |
-| Estilo de las aplicaciones | Botones, campos, casillas, menús, pestañas, listas… de QtWidgets y QtQuick | `union/aerro` |
-| Estilo de Plasma | Barra de tareas, paneles emergentes, widgets del escritorio y sus controles | `tools/plasma.py` |
-| Colores | Los de PlasmaCenter, con un ajuste para que lo elegido se lea en las ventanas sin foco | `colors/` |
-| Temas globales | «Aerro claro» y «Aerro oscuro», que lo reúnen todo | `tools/build.py` |
+| App style | Buttons, fields, check boxes, menus, tabs, lists… of QtWidgets and QtQuick | `union/aerro` |
+| Plasma style | Taskbar, popups, desktop widgets and their controls | `tools/plasma.py` |
+| Colours | Those of PlasmaCenter, adjusted so that the selection is readable in unfocused windows | `colors/` |
+| Global themes | “Aerro light” and “Aerro dark”, which put it all together | `tools/build.py` |
 
-Los iconos, la decoración de ventanas, el fondo y el menú Inicio son los de
-`plasmacenter-desktop`, que tiene que estar instalado.
+The icons, the window decoration, the wallpaper and the Start menu are those of `plasmacenter-desktop`, a package of
+the control panel that has to be installed.
 
-## Por qué Union y no Kvantum
+## Why Union and not Kvantum
 
-Union es el motor de estilos de KDE y viene con Plasma 6.8. Un solo CSS vale para las aplicaciones
-de QtWidgets y las de QtQuick; Kvantum solo dibuja las primeras. Sigue los colores y el acento del
-sistema, ya está en Kinoite y no hay que compilar ni mantener un motor propio. A cambio, KDE todavía
-lo marca como «en desarrollo»: una versión nueva de Plasma puede obligar a retocar el CSS.
+Union is KDE's style engine and comes with Plasma 6.8. A single CSS works for both QtWidgets and QtQuick apps;
+Kvantum only draws the former. It follows the colours and the accent of the system, it is already in Kinoite, and
+there is no engine of our own to compile and maintain. In exchange, KDE still marks it as “in development”: a new
+version of Plasma may require changes to the CSS.
 
-## Probarlo sin instalar nada
+## Try it without installing anything
+
+You need Plasma 6.8 with Union and `plasmacenter-desktop`.
 
 ```sh
 scripts/dev.sh build
-scripts/desktop.sh /tmp/capturas    # abre un Plasma desechable y lo captura en claro y oscuro
+scripts/desktop.sh /tmp/screenshots    # opens a throwaway Plasma and captures it in light and dark
 ```
 
-## Instalarlo en tu cuenta
+## Install it in your account
 
-Sin rpm-ostree ni reiniciar:
+No rpm-ostree and no reboot:
 
 ```sh
 scripts/dev.sh install
-scripts/dev.sh apply light          # o dark
-scripts/dev.sh unapply              # vuelve al tema de PlasmaCenter
+scripts/dev.sh apply light          # or dark
+scripts/dev.sh unapply              # back to the PlasmaCenter theme
 scripts/dev.sh uninstall
 ```
 
-`apply` cambia el estilo, los colores, los iconos, el fondo y las ventanas, pero no el panel ni los
-widgets que tengas puestos. Las aplicaciones abiertas pueden necesitar que las cierres y las abras.
+`apply` changes the style, the colours, the icons, the wallpaper and the windows, but not the panel or the widgets you
+already have. You may need to close and reopen the apps that are open.
 
-## Paquetes
+## Packages
 
 ```sh
+scripts/dev.sh image                # once: prepares the container (needs the network)
 scripts/dev.sh rpm
 scripts/rpmtest.sh /tmp/rpmtest
-scripts/kinoite.sh                  # en la imagen de Kinoite; es lo que pasa la CI
+scripts/kinoite.sh                  # on the Kinoite image; this is what CI runs
 ```
 
-- `aerro-theme`: lo instala para que se pueda elegir en Preferencias.
-- `aerro-theme-defaults`: además, lo deja como aspecto de serie de todas las cuentas. Es el que
-  interesa en una imagen de la distribución; necesita `plasmacenter-defaults`.
+- `aerro-theme` installs it so that it can be chosen in System Settings.
+- `aerro-theme-defaults` also makes it the default look of every account. This is the one for the image of a
+  distribution; it needs `plasmacenter-defaults`.
 
-Son `noarch`. En la imagen se instalan junto a los de PlasmaCenter:
+Both are `noarch` and are installed next to those of the control panel:
 
 ```sh
-rpm-ostree install ./aerro-theme-*.noarch.rpm     # en un equipo
-dnf install ./aerro-theme-*.noarch.rpm            # en el Containerfile de una imagen bootc
+rpm-ostree install ./aerro-theme-*.noarch.rpm     # on a computer
+dnf install ./aerro-theme-*.noarch.rpm            # in the Containerfile of a bootc image
 ```
 
-## Limitaciones
+## Limitations
 
-- En los diálogos de QtWidgets, el botón predeterminado solo lleva el acento cuando tiene el foco:
-  Union 6.8 no dice cuál es.
-- El fichero elegido va con el acento completo, no con el tono suave de Windows 11, porque muchos
-  programas escriben encima en blanco.
-- Las aplicaciones de GTK siguen con su propio tema.
-- Las que fijan su estilo (o van en Flatpak sin Union) no cambian.
+- In QtWidgets dialogs, the default button only has the accent when it is focused: Union 6.8 does not say which
+  one it is.
+- The selected file has the full accent colour, not the soft tone of Windows 11, because many programs write in white
+  on top of it.
+- GTK apps keep their own theme.
+- Apps that set their own style, or that run in Flatpak without Union, do not change.
 
-## Licencia
+## Licence
 
-GPL-3.0-or-later. No lleva dibujos, fuentes ni marcas de Microsoft.
+GPL-3.0-or-later. It has no artwork, fonts or trademarks from Microsoft, and is not related to Microsoft.

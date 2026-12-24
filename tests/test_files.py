@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Pruebas de los ficheros que se instalan. No necesitan pantalla ni sesión.
+"""Tests of the files that get installed. They need no screen or session.
 
-    tests/test_files.py [carpeta montada por tools/build.py]
+    tests/test_files.py [folder assembled by tools/build.py]
 """
 
 import gzip
@@ -25,35 +25,35 @@ def ids(path: Path) -> list[str]:
     return [node.get("id") for node in ET.fromstring(data).iter() if node.get("id")]
 
 
-# Piezas de Brisa que faltan a propósito: `(fichero, expresión, motivo)`.
+# Breeze pieces that are missing on purpose: `(file, expression, reason)`.
 SKIPPED = [
-    (r".*", r"^(sb|sl|sr|st|msc|pc|[a-e]|shadow-corner|shadow-side|shadow-\w+-\d)$", "piezas de las que Brisa saca otras"),
-    (r".*", r"shadow-hint-\w+-inset$", "plasmashell y los widgets solo leen shadow-hint-*-margin"),
-    (r".*", r"hint-compose-over-border$", "solo hace falta con bordes que no llevan el relleno debajo"),
-    (r"widgets/tasks", r"^(north|west|east)-", "Plasma usa la pieza sin lado"),
-    (r"widgets/button", r"^shadow-", "los botones no tienen sombra"),
-    (r"widgets/background", r"^toolbutton-pressed-", "resto de otro fichero"),
-    (r"widgets/frame", r"^border-", "nadie la usa: Frame y GroupBox piden plain, raised y sunken"),
+    (r".*", r"^(sb|sl|sr|st|msc|pc|[a-e]|shadow-corner|shadow-side|shadow-\w+-\d)$", "pieces Breeze makes others from"),
+    (r".*", r"shadow-hint-\w+-inset$", "plasmashell and the widgets only read shadow-hint-*-margin"),
+    (r".*", r"hint-compose-over-border$", "only needed with borders that do not have the fill below"),
+    (r"widgets/tasks", r"^(north|west|east)-", "Plasma uses the piece without a side"),
+    (r"widgets/button", r"^shadow-", "buttons have no shadow"),
+    (r"widgets/background", r"^toolbutton-pressed-", "a leftover from another file"),
+    (r"widgets/frame", r"^border-", "nobody uses it: Frame and GroupBox ask for plain, raised and sunken"),
     (r"widgets/pager", r"^(Checkerboard|pattern\d+)$", "dibujo interno"),
-    (r"widgets/scrollbar", r"^private-hint-show-separator$", "sin línea entre la barra y el contenido"),
-    (r"widgets/(slider|switch)", r"^shadow$", "se usan las que llevan el nombre de la pieza"),
+    (r"widgets/scrollbar", r"^private-hint-show-separator$", "no line between the bar and the content"),
+    (r"widgets/(slider|switch)", r"^shadow$", "those with the name of the piece are used"),
 ]
 
 
 class PlasmaStyle(unittest.TestCase):
     def test_frames_are_whole(self) -> None:
-        """Un marco sin una de sus nueve piezas se dibuja roto."""
+        """A frame without one of its nine pieces is drawn broken."""
         for path in THEME.rglob("*.svg"):
             found = ids(path)
             self.assertEqual(len(found), len(set(found)), f"{path.name}: nombres repetidos")
             prefixes = {name[: -len("topleft")] for name in found if name.endswith("topleft")}
             for prefix in prefixes:
                 missing = [p for p in PIECES if prefix + p not in found]
-                self.assertFalse(missing, f"{path.name}: a «{prefix}» le falta {missing}")
+                self.assertFalse(missing, f"{path.name}: “{prefix}” is missing {missing}")
 
-    @unittest.skipUnless(BREEZE.is_dir(), "necesita el estilo de Plasma de serie")
+    @unittest.skipUnless(BREEZE.is_dir(), "needs the default Plasma style")
     def test_nothing_of_breeze_is_missing(self) -> None:
-        """Plasma no busca en Brisa pieza a pieza: lo que falte en un fichero nuestro no se dibuja."""
+        """Plasma does not look in Breeze piece by piece: what is missing from a file of ours is not drawn."""
         noise = re.compile(r"^(svg|path|rect|g|layer|defs|namedview|metadata|style|circle|ellipse|linearGradient|radialGradient|stop|use|filter|fe|clipPath|mask|base$|grid|guide|perspective|current-color|hint-|text|tspan|image|polygon|line)[\w.:-]*$|\d{3,}")
         problems = []
         for path in sorted(THEME.rglob("*.svg")):
@@ -67,10 +67,10 @@ class PlasmaStyle(unittest.TestCase):
             groups = sorted({re.sub(r"(top|bottom)?(left|right)$|(top|bottom|center)$", "*", i) for i in missing})
             if groups:
                 problems.append(f"{name}: {', '.join(groups)}")
-        self.assertFalse(problems, "piezas de Brisa que faltan:\n" + "\n".join(problems))
+        self.assertFalse(problems, "missing Breeze pieces:\n" + "\n".join(problems))
 
     def test_colors_come_from_the_scheme(self) -> None:
-        """Un color fijo no seguiría ni al modo oscuro ni al color de acento. La sombra sí es negra."""
+        """A fixed colour would follow neither dark mode nor the accent colour. The shadow is black."""
         for path in THEME.rglob("*.svg"):
             for node in ET.parse(path).iter():
                 fill = node.get("fill", "none")
@@ -83,7 +83,7 @@ class UnionStyle(unittest.TestCase):
         return {p.name: re.sub(r"/\*.*?\*/", "", p.read_text(), flags=re.S) for p in (CSS / "css").glob("*.css")}
 
     def test_box_values(self) -> None:
-        """Con dos valores, Union los lee al revés que CSS (horizontal, vertical): siempre cuatro, o uno."""
+        """With two values, Union reads them the other way round from CSS (horizontal, vertical): always four, or one."""
         for name, text in self.sheets().items():
             for prop, value in re.findall(r"^\s*(padding|margin|inset):\s*([^;]+);", text, flags=re.M):
                 self.assertIn(len(re.sub(r"\([^)]*\)", "", value).split()), (1, 4), f"{name}: {prop}: {value}")
@@ -94,24 +94,24 @@ class UnionStyle(unittest.TestCase):
         defined = set(re.findall(r"(--[\w-]+)\s*:", "".join(sheets.values()) + breeze))
         for name, text in sheets.items():
             unknown = set(re.findall(r"var\((--[\w-]+)", text)) - defined
-            self.assertFalse(unknown if breeze else {v for v in unknown if v.startswith("--aerro")}, f"{name}: sin definir")
+            self.assertFalse(unknown if breeze else {v for v in unknown if v.startswith("--aerro")}, f"{name}: not defined")
 
     def test_unused_tokens(self) -> None:
         text = "".join(self.sheets().values())
         for token in set(re.findall(r"^\s*(--aerro-[\w-]+)\s*:", text, flags=re.M)):
-            self.assertIn(f"var({token})", text, f"{token} no se usa")
+            self.assertIn(f"var({token})", text, f"{token} is not used")
 
     def test_files_exist(self) -> None:
         for name, text in self.sheets().items():
             for target in re.findall(r'@import "([^"/]+)"|url\("?([^")]+)"?\)', text):
                 target = target[0] or target[1]
-                self.assertTrue((CSS / "css" / target).exists() or (CSS / "images" / target).exists() or (CSS / target).exists(), f"{name}: falta {target}")
+                self.assertTrue((CSS / "css" / target).exists() or (CSS / "images" / target).exists() or (CSS / target).exists(), f"{name}: {target} is missing")
 
 
 class Packages(unittest.TestCase):
     def test_selection_keeps_its_color(self) -> None:
-        """Union pinta lo elegido con el acento también en las ventanas sin foco. Si el esquema cambia
-        ahí el color del texto, el Monitor del sistema escribe en oscuro sobre el acento."""
+        """Union paints the selection with the accent in unfocused windows too. If the scheme changes the
+        colour of the text there, System Monitor writes in dark over the accent."""
         schemes = sorted((SHARE / "color-schemes").glob("*.colors"))
         self.assertEqual([path.stem for path in schemes], ["AerroDark", "AerroLight"])
         for path in schemes:
@@ -125,7 +125,7 @@ class Packages(unittest.TestCase):
             self.assertEqual(data.get("KPlugin", data).get("Id", path.parent.name), path.parent.name, path)
 
     def test_global_themes_name_what_exists(self) -> None:
-        """Un nombre que no existe no da error: Plasma pone otra cosa y no avisa."""
+        """A name that does not exist gives no error: Plasma puts something else and says nothing."""
         both = lambda rel: (SHARE / rel).exists() or (Path("/usr/share") / rel).exists()  # noqa: E731
         for variant in ("light", "dark"):
             text = (SHARE / f"plasma/look-and-feel/org.aerro.{variant}/contents/defaults").read_text()

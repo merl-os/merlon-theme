@@ -1,7 +1,7 @@
-# Paquetes de Aerro. Se crean con: scripts/dev.sh rpm
+# Packages of Aerro. Built with scripts/dev.sh rpm
 #
-#   aerro-theme            estilo de las aplicaciones, de Plasma y temas globales, para elegirlos
-#   aerro-theme-defaults   lo anterior como aspecto de serie de todas las cuentas
+#   aerro-theme            app style, Plasma style and global themes, to choose from
+#   aerro-theme-defaults   the above as the default look of every account
 
 Name:           aerro-theme
 Version:        0.1.0
@@ -14,10 +14,10 @@ BuildArch:      noarch
 
 BuildRequires:  python3
 
-# El motor que dibuja las aplicaciones. Su CSS todavía cambia entre versiones de Plasma.
+# The engine that draws the apps. Its CSS still changes between versions of Plasma.
 Requires:       plasma-union >= 6.8
 Requires:       plasma-workspace
-# Iconos, decoración de ventanas, fondo, menú Inicio y panel.
+# Icons, window decoration, wallpaper, Start menu and panel.
 Requires:       plasmacenter-desktop
 
 %description
@@ -37,7 +37,7 @@ Uses the Aerro global themes for the accounts that have not chosen another one.
 %autosetup
 
 %build
-# Nada que compilar.
+# Nothing to compile.
 
 %install
 PYTHONDONTWRITEBYTECODE=1 python3 tools/build.py %{buildroot}
@@ -56,7 +56,7 @@ PYTHONDONTWRITEBYTECODE=1 python3 tests/test_files.py %{buildroot}
 %{_datadir}/plasma/desktoptheme/aerro/
 %{_datadir}/plasma/look-and-feel/org.aerro.light/
 %{_datadir}/plasma/look-and-feel/org.aerro.dark/
-# Lo lee startplasma. No es configuración que haya que editar: se actualiza con el paquete.
+# Read by startplasma. It is not configuration to be edited: it is updated with the package.
 %{_sysconfdir}/xdg/plasma-workspace/env/zz-aerro.sh
 
 %files defaults

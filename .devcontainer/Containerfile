@@ -1,5 +1,5 @@
-# Lo que hace falta para empaquetar y probar Aerro, que no se compila: es todo datos.
-# La versión de Fedora debe coincidir con la del equipo.
+# What is needed to package and test Aerro, which is not compiled: it is all data.
+# The Fedora version must match that of the host.
 FROM registry.fedoraproject.org/fedora:45
 
 RUN dnf install -y --setopt=install_weak_deps=False \

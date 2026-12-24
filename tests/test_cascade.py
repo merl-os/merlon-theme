@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Lo que Union entiende de verdad al leer el estilo, preguntado con union-ruleinspector.
+"""What Union really understands when it reads the style, asked with union-ruleinspector.
 
-    tests/test_cascade.py [carpeta montada por tools/build.py]
+    tests/test_cascade.py [folder assembled by tools/build.py]
 
-Union toma la primera definición de cada variable, al revés que CSS, y cuando no entiende un
-fichero vuelve a Brisa sin avisar en pantalla. Si KDE cambia cualquiera de las dos cosas, falla aquí.
+Union takes the first definition of each variable, unlike CSS, and when it does not understand a file
+it goes back to Breeze without showing anything. If KDE changes either of these, this fails.
 """
 
 import os
@@ -52,11 +52,11 @@ class Cascade(unittest.TestCase):
 
     def test_our_rules_arrive(self) -> None:
         for kind in TYPES:
-            self.assertTrue(self.aerro[kind].strip(), f"{kind}: sin respuesta")
-            self.assertFalse(self.aerro[kind] == self.breeze[kind], f"{kind}: es igual que en Brisa")
+            self.assertTrue(self.aerro[kind].strip(), f"{kind}: no answer")
+            self.assertFalse(self.aerro[kind] == self.breeze[kind], f"{kind}: same as in Breeze")
 
     def test_first_variable_wins(self) -> None:
-        """tokens.css cambia variables de Brisa: --corner-radius es 5 allí y 4 aquí."""
+        """tokens.css changes Breeze variables: --corner-radius is 5 there and 4 here."""
         self.assertIn("radius: 4", self.aerro["Button"])
         self.assertNotIn("radius: 5", self.aerro["Button"])
 
