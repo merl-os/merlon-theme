@@ -47,6 +47,7 @@ widgets que tengas puestos. Las aplicaciones abiertas pueden necesitar que las c
 ```sh
 scripts/dev.sh rpm
 scripts/rpmtest.sh /tmp/rpmtest
+scripts/kinoite.sh                  # en la imagen de Kinoite; es lo que pasa la CI
 ```
 
 - `aerro-theme`: lo instala para que se pueda elegir en Preferencias.

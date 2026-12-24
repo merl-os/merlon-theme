@@ -9,6 +9,7 @@ Tema de Plasma 6.8 con el aspecto de Windows 11. Hermano de `../merlon-control-p
 - `scripts/desktop.sh <carpeta>` — sesión desechable de Plasma y capturas (~25 s).
   `DESKTOP_PARTS=shell|apps|more` hace una parte; `DESKTOP_APPS="/ruta/programa"` añade programas.
 - `scripts/dev.sh rpm` y `scripts/rpmtest.sh <carpeta>` — paquetes y su comprobación.
+- `scripts/kinoite.sh` — las pruebas y las dependencias en la imagen de Kinoite; es lo que pasa la CI.
 
 `dev.sh build`, `test` e `install` vuelven a montar `build/root`: no los lances mientras haya una
 sesión de `sandbox.sh` abierta, porque la usa y pasaría a verse con Brisa.
