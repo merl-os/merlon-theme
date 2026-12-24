@@ -1,8 +1,8 @@
 # Aerro
 
 Tema de Plasma con el aspecto de Windows 11: ventanas y aplicaciones, widgets y barra de tareas.
-Completa a [PlasmaCenter](../plasmacenter) (ajustes, decoración de ventanas, iconos, menú Inicio) y
-al [administrador de tareas](../taskmanager).
+Completa a [PlasmaCenter](../merlon-control-panel) (ajustes, decoración de ventanas, iconos, menú Inicio) y
+al [administrador de tareas](../merlon-taskmanager).
 
 | Parte | Qué cambia | Dónde está |
 | --- | --- | --- |

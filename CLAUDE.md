@@ -1,6 +1,6 @@
 # Aerro
 
-Tema de Plasma 6.8 con el aspecto de Windows 11. Hermano de `../plasmacenter` y `../taskmanager`.
+Tema de Plasma 6.8 con el aspecto de Windows 11. Hermano de `../merlon-control-panel` y `../merlon-taskmanager`.
 
 ## Órdenes
 

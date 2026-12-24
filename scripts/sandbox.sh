@@ -33,7 +33,7 @@ if [[ "${1:-}" != "--inside" ]]; then
     --tmpfs /tmp --tmpfs /run/user --dir "/run/user/${UID}" --tmpfs /run/dbus \
     --tmpfs /var/home --dir /var/home/sandbox \
     --ro-bind "${ROOT}" /tmp/app --bind "${OUT}" /tmp/out \
-    --ro-bind-try "${ROOT}/../taskmanager/build" /tmp/taskmanager \
+    --ro-bind-try "${ROOT}/../merlon-taskmanager/build" /tmp/taskmanager \
     --ro-bind /dev/null /usr/share/dbus-1/services/org.kde.kdeconnect.service \
     --unshare-pid --unshare-net --unshare-ipc --die-with-parent --new-session \
     --clearenv --setenv PATH /usr/bin --setenv LANG "${LANG:-C.UTF-8}" \
