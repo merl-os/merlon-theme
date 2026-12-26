@@ -1,8 +1,8 @@
-# Merlon Theme (Aerro)
+# Merlon Theme
 
 [![CI](https://github.com/merl-os/merlon-theme/actions/workflows/ci.yml/badge.svg)](https://github.com/merl-os/merlon-theme/actions/workflows/ci.yml)
 
-Aerro is a Plasma theme with the look of Windows 11: windows and apps, widgets and taskbar. It is the default
+A Plasma theme with the look of Windows 11: windows and apps, widgets and taskbar. It is the default
 look of [MerlOS](https://github.com/merl-os/merlon-os), together with the
 [Merlon Control Panel](https://github.com/merl-os/merlon-control-panel) (settings, window decoration, icons, Start menu)
 and the [Merlon Task Manager](https://github.com/merl-os/merlon-taskmanager).
@@ -13,11 +13,13 @@ and the [Merlon Task Manager](https://github.com/merl-os/merlon-taskmanager).
 | --- | --- | --- |
 | App style | Buttons, fields, check boxes, menus, tabs, lists… of QtWidgets and QtQuick | `union/aerro` |
 | Plasma style | Taskbar, popups, desktop widgets and their controls | `tools/plasma.py` |
-| Colours | Those of PlasmaCenter, adjusted so that the selection is readable in unfocused windows | `colors/` |
-| Global themes | “Aerro light” and “Aerro dark”, which put it all together | `tools/build.py` |
+| Colours | Those of the control panel, adjusted so that the selection is readable in unfocused windows | `colors/` |
+| Global themes | “Merlon Light” and “Merlon Dark”, which put it all together | `tools/build.py` |
 
 The icons, the window decoration, the wallpaper and the Start menu are those of `plasmacenter-desktop`, a package of
 the control panel that has to be installed.
+
+The theme is shown as Merlon. The packages, the folders and the ids are still called `aerro`, its first name.
 
 ## Why Union and not Kvantum
 
@@ -42,7 +44,7 @@ No rpm-ostree and no reboot:
 ```sh
 scripts/dev.sh install
 scripts/dev.sh apply light          # or dark
-scripts/dev.sh unapply              # back to the PlasmaCenter theme
+scripts/dev.sh unapply              # back to the Merlon Breeze theme
 scripts/dev.sh uninstall
 ```
 

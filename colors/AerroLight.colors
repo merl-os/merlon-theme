@@ -132,8 +132,8 @@ ForegroundVisited=107,63,160
 
 [General]
 ColorScheme=AerroLight
-Name=Aerro Light
-Name[es]=Aerro claro
+Name=Merlon Light
+Name[es]=Merlon claro
 shadeSortColumn=true
 
 [KDE]

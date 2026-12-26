@@ -5,7 +5,7 @@
 
 Name:           aerro-theme
 Version:        0.1.0
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Flat, rounded look for applications, windows and widgets in Plasma
 
 License:        GPL-3.0-or-later
@@ -26,12 +26,12 @@ surfaces, rounded corners and controls in the accent color. Applications are
 drawn by Union, the style engine of KDE, so there is nothing to compile.
 
 %package defaults
-Summary:        Makes Aerro the default look of every account
+Summary:        Makes Merlon the default look of every account
 Requires:       %{name} = %{version}-%{release}
 Requires:       plasmacenter-defaults
 
 %description defaults
-Uses the Aerro global themes for the accounts that have not chosen another one.
+Uses the Merlon global themes for the accounts that have not chosen another one.
 
 %prep
 %autosetup
@@ -63,5 +63,8 @@ PYTHONDONTWRITEBYTECODE=1 python3 tests/test_files.py %{buildroot}
 %{_datadir}/aerro/xdg-defaults/
 
 %changelog
+* Fri Dec 25 2026 Merlon - 0.1.0-2
+- The theme is called Merlon
+
 * Thu Dec 24 2026 Aerro <aerro@localhost> - 0.1.0-1
 - First version

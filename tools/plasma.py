@@ -491,13 +491,13 @@ def write(out: Path) -> None:
         sheet.save(out / f"widgets/{name}.svg")
     metadata = {
         "KPlugin": {
-            "Authors": [{"Name": "Aerro"}],
+            "Authors": [{"Name": "Merlon"}],
             "Description": "Flat surfaces, rounded corners and accent-coloured controls",
             "Description[es]": "Superficies lisas, esquinas redondeadas y controles con el color de acento",
             "EnabledByDefault": True,
             "Id": "aerro",
             "License": "GPL-3.0-or-later",
-            "Name": "Aerro",
+            "Name": "Merlon",
             "Version": VERSION,
         },
         "X-Plasma-API": "5.0",

@@ -1,11 +1,11 @@
 {
     "input-type": "css",
     "input-version": 1,
-    "name": "Aerro",
+    "name": "Merlon",
     "description": "Flat, rounded controls with accent-coloured details, in the spirit of Fluent.",
     "version": "0.1.0",
     "license": "GPL-3.0-or-later",
     "authors": [
-        "Aerro"
+        "Merlon"
     ]
 }

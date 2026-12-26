@@ -1,6 +1,9 @@
-# Aerro
+# Merlon Theme
 
 A theme for Plasma 6.8 with the look of Windows 11. A sibling of `../merlon-control-panel` and `../merlon-taskmanager`.
+
+The user sees it as **Merlon**; `aerro` stays in ids, files and packages, so that nothing already installed breaks. “Merlon Breeze”
+is the other look, that of `plasmacenter-desktop`.
 
 ## Commands
 

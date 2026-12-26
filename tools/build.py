@@ -66,7 +66,7 @@ def global_theme(folder: Path, variant: str, name: str, name_es: str) -> None:
     metadata = {
         "KPackageStructure": "Plasma/LookAndFeel",
         "KPlugin": {
-            "Authors": [{"Name": "Aerro"}],
+            "Authors": [{"Name": "Merlon"}],
             "Description": "Centered taskbar, and windows and widgets with flat, rounded controls",
             "Description[es]": "Barra de tareas centrada, y ventanas y widgets con controles lisos y redondeados",
             "Id": f"org.aerro.{variant}",
@@ -87,8 +87,8 @@ def build(out: Path) -> None:
     shutil.copytree(ROOT / "colors", share / "color-schemes")
     plasma.write(share / "plasma" / "desktoptheme" / "aerro")
     themes = share / "plasma" / "look-and-feel"
-    global_theme(themes / "org.aerro.light", "light", "Aerro Light", "Aerro claro")
-    global_theme(themes / "org.aerro.dark", "dark", "Aerro Dark", "Aerro oscuro")
+    global_theme(themes / "org.aerro.light", "light", "Merlon Light", "Merlon claro")
+    global_theme(themes / "org.aerro.dark", "dark", "Merlon Dark", "Merlon oscuro")
     for source, target in (
         ("style-kdeglobals", share / "aerro" / "xdg" / "kdeglobals"),
         ("defaults-kdeglobals", share / "aerro" / "xdg-defaults" / "kdeglobals"),
