@@ -69,6 +69,8 @@ PYTHONDONTWRITEBYTECODE=1 python3 tests/test_files.py %{buildroot}
 %dir %{_sysconfdir}/skel/.local
 %dir %{_sysconfdir}/skel/.local/share
 %{_sysconfdir}/skel/.local/share/dolphin/
+%dir %{_sysconfdir}/skel/.local/state
+%{_sysconfdir}/skel/.local/state/dolphinstaterc
 
 %changelog
 * Mon Dec 28 2026 Merlon - 0.1.0-3

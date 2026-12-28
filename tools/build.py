@@ -97,6 +97,8 @@ def build(out: Path) -> None:
         ("dolphinui.rc", share / "kxmlgui5" / "dolphin" / "dolphinui.rc"),
         # Dolphin only reads the view of a folder from the user's own: new accounts get it as a file of theirs.
         ("dolphin-view", out / "etc" / "skel" / ".local" / "share" / "dolphin" / "view_properties" / "global" / ".directory"),
+        # The place of the toolbars and the width of the panel, which ends where the first group of commands does.
+        ("dolphin-state", out / "etc" / "skel" / ".local" / "state" / "dolphinstaterc"),
         ("zz-aerro.sh", out / "etc" / "xdg" / "plasma-workspace" / "env" / "zz-aerro.sh"),
     ):
         target.parent.mkdir(parents=True, exist_ok=True)

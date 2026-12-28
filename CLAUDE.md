@@ -68,7 +68,11 @@ It is not browser CSS. What has been checked with 6.8.4:
   the same: when Dolphin raises it, ours stops being used without a word. `test_interface_is_up_to_date` tells.
 - Whoever has changed the toolbars or a shortcut of Dolphin has a copy in `~/.local/share/kxmlgui5/dolphin`, which wins.
 - An account that has already opened Dolphin has the position of its toolbars in `~/.local/state/dolphinstaterc`: there the
-  second one opens to the right of the first. Without the `State` line of that file it goes back to its place.
+  second one opens to the right of the first. `cp -r /etc/skel/.local ~/`, with Dolphin closed, leaves it as in a new one.
+- `dolphin-state` is what Dolphin itself saves, with the panel of places dragged to 145 px. The address starts where the panel
+  ends, and that is where the separator after “Crear nuevo” is, in Spanish: in other languages the button has another width.
+  Without it, the panel is as wide as its longest name, such as that of a disk. To change it, drag the panel in a new account,
+  close Dolphin and copy the `State` line of its `dolphinstaterc`.
 - The view (details, and its columns) cannot have a default in `/etc/xdg`: it goes in `/etc/skel`, for new accounts.
 - Dolphin writes on the selection with `HighlightedText` unless the style is called `breeze`
   (`usesTranslucentSelection`). That is why the selection is full accent.
