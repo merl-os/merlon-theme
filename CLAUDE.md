@@ -61,6 +61,12 @@ It is not browser CSS. What has been checked with 6.8.4:
 - `UNION_STYLE_NAME=aerro union-ruleinspector --type Button` shows what it resolves to. Its `--style` does not load the
   style. Use `UNION_DISABLE_STYLE_CACHE=1` when testing.
 
+## Terminal (`tools/konsole.py`)
+
+- Checked with Konsole 26.12. `config/defaults-konsolerc` makes it change profile with the theme, also with it open, and the terminal of
+  Dolphin follows. It looks for the profiles by `Name`, so do not translate that name.
+- Hiding its toolbars by default is not possible from `konsolerc`: that is kept in the state of each user. They only have icons instead.
+
 ## Plasma style (`tools/plasma.py`)
 
 - It inherits from Breeze by whole files. If an SVG exists, whatever it lacks is not drawn:

@@ -4,7 +4,7 @@
     tools/build.py <folder>
 
 Used by scripts/dev.sh and by the package. It compiles nothing: it copies the Union style, generates the
-Plasma one (plasma.py) and writes the global themes.
+Plasma one (plasma.py) and the colours of the terminal (konsole.py), and writes the global themes.
 """
 
 import json
@@ -12,6 +12,7 @@ import shutil
 import sys
 from pathlib import Path
 
+import konsole
 import plasma
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -86,12 +87,14 @@ def build(out: Path) -> None:
     shutil.copytree(ROOT / "union" / "aerro", share / "union" / "styles" / "aerro")
     shutil.copytree(ROOT / "colors", share / "color-schemes")
     plasma.write(share / "plasma" / "desktoptheme" / "aerro")
+    konsole.write(share / "konsole")
     themes = share / "plasma" / "look-and-feel"
     global_theme(themes / "org.aerro.light", "light", "Merlon Light", "Merlon claro")
     global_theme(themes / "org.aerro.dark", "dark", "Merlon Dark", "Merlon oscuro")
     for source, target in (
         ("style-kdeglobals", share / "aerro" / "xdg" / "kdeglobals"),
         ("defaults-kdeglobals", share / "aerro" / "xdg-defaults" / "kdeglobals"),
+        ("defaults-konsolerc", share / "aerro" / "xdg-defaults" / "konsolerc"),
         ("zz-aerro.sh", out / "etc" / "xdg" / "plasma-workspace" / "env" / "zz-aerro.sh"),
     ):
         target.parent.mkdir(parents=True, exist_ok=True)
