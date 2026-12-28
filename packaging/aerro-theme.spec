@@ -1,11 +1,11 @@
 # Packages of Aerro. Built with scripts/dev.sh rpm
 #
 #   aerro-theme            app style, Plasma style and global themes, to choose from
-#   aerro-theme-defaults   the above as the default look of every account
+#   aerro-theme-defaults   the above as the default look of every account, and the layout of Dolphin
 
 Name:           aerro-theme
 Version:        0.1.0
-Release:        2%{?dist}
+Release:        3%{?dist}
 Summary:        Flat, rounded look for applications, windows and widgets in Plasma
 
 License:        GPL-3.0-or-later
@@ -31,7 +31,8 @@ Requires:       %{name} = %{version}-%{release}
 Requires:       plasmacenter-defaults
 
 %description defaults
-Uses the Merlon global themes for the accounts that have not chosen another one.
+Uses the Merlon global themes for the accounts that have not chosen another one,
+and lays out Dolphin, the file manager, as that of Windows 11.
 
 %prep
 %autosetup
@@ -61,8 +62,18 @@ PYTHONDONTWRITEBYTECODE=1 python3 tests/test_files.py %{buildroot}
 
 %files defaults
 %{_datadir}/aerro/xdg-defaults/
+%dir %{_datadir}/kxmlgui5
+%dir %{_datadir}/kxmlgui5/dolphin
+%{_datadir}/kxmlgui5/dolphin/dolphinui.rc
+# Only for new accounts.
+%dir %{_sysconfdir}/skel/.local
+%dir %{_sysconfdir}/skel/.local/share
+%{_sysconfdir}/skel/.local/share/dolphin/
 
 %changelog
+* Mon Dec 28 2026 Merlon - 0.1.0-3
+- Dolphin has the layout of the file manager of Windows 11
+
 * Fri Dec 25 2026 Merlon - 0.1.0-2
 - The theme is called Merlon
 

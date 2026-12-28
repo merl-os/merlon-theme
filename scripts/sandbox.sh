@@ -48,6 +48,8 @@ shift
 ulimit -c 0
 export KDE_DEBUG=1
 chmod 700 "${XDG_RUNTIME_DIR}"
+# Like an account that has just been created.
+cp -rT /etc/skel "${HOME}"
 mkdir -p "${HOME}/.config"
 export XDG_CURRENT_DESKTOP=KDE XDG_SESSION_TYPE=wayland KDE_FULL_SESSION=true KDE_SESSION_VERSION=6
 export QT_FORCE_STDERR_LOGGING=1 LIBGL_ALWAYS_SOFTWARE=1

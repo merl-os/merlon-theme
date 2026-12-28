@@ -61,6 +61,18 @@ It is not browser CSS. What has been checked with 6.8.4:
 - `UNION_STYLE_NAME=aerro union-ruleinspector --type Button` shows what it resolves to. Its `--style` does not load the
   style. Use `UNION_DISABLE_STYLE_CACHE=1` when testing.
 
+## Dolphin (`config/dolphin*`)
+
+- Everything is configuration: Dolphin is that of Fedora. Its tabs go under the toolbars, and that cannot be changed from here.
+- `dolphinui.rc` is that of Dolphin with other toolbars. Dolphin uses the one with the highest `version`, and ours if they are
+  the same: when Dolphin raises it, ours stops being used without a word. `test_interface_is_up_to_date` tells.
+- Whoever has changed the toolbars or a shortcut of Dolphin has a copy in `~/.local/share/kxmlgui5/dolphin`, which wins.
+- An account that has already opened Dolphin has the position of its toolbars in `~/.local/state/dolphinstaterc`: there the
+  second one opens to the right of the first. Without the `State` line of that file it goes back to its place.
+- The view (details, and its columns) cannot have a default in `/etc/xdg`: it goes in `/etc/skel`, for new accounts.
+- Dolphin writes on the selection with `HighlightedText` unless the style is called `breeze`
+  (`usesTranslucentSelection`). That is why the selection is full accent.
+
 ## Plasma style (`tools/plasma.py`)
 
 - It inherits from Breeze by whole files. If an SVG exists, whatever it lacks is not drawn:

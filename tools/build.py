@@ -4,7 +4,7 @@
     tools/build.py <folder>
 
 Used by scripts/dev.sh and by the package. It compiles nothing: it copies the Union style, generates the
-Plasma one (plasma.py) and writes the global themes.
+Plasma one (plasma.py), writes the global themes and adds the defaults of the session and of Dolphin.
 """
 
 import json
@@ -92,6 +92,11 @@ def build(out: Path) -> None:
     for source, target in (
         ("style-kdeglobals", share / "aerro" / "xdg" / "kdeglobals"),
         ("defaults-kdeglobals", share / "aerro" / "xdg-defaults" / "kdeglobals"),
+        # Dolphin with the layout of the file manager of Windows 11.
+        ("dolphinrc", share / "aerro" / "xdg-defaults" / "dolphinrc"),
+        ("dolphinui.rc", share / "kxmlgui5" / "dolphin" / "dolphinui.rc"),
+        # Dolphin only reads the view of a folder from the user's own: new accounts get it as a file of theirs.
+        ("dolphin-view", out / "etc" / "skel" / ".local" / "share" / "dolphin" / "view_properties" / "global" / ".directory"),
         ("zz-aerro.sh", out / "etc" / "xdg" / "plasma-workspace" / "env" / "zz-aerro.sh"),
     ):
         target.parent.mkdir(parents=True, exist_ok=True)

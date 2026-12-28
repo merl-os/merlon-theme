@@ -13,6 +13,7 @@ and the [Merlon Task Manager](https://github.com/merl-os/merlon-taskmanager).
 | --- | --- | --- |
 | App style | Buttons, fields, check boxes, menus, tabs, lists… of QtWidgets and QtQuick | `union/aerro` |
 | Plasma style | Taskbar, popups, desktop widgets and their controls | `tools/plasma.py` |
+| Dolphin | The file manager with the layout of that of Windows 11: a bar of commands, tabs and details | `config/dolphin*` |
 | Colours | Those of the control panel, adjusted so that the selection is readable in unfocused windows | `colors/` |
 | Global themes | “Merlon Light” and “Merlon Dark”, which put it all together | `tools/build.py` |
 
@@ -61,8 +62,8 @@ scripts/kinoite.sh                  # on the Kinoite image; this is what CI runs
 ```
 
 - `aerro-theme` installs it so that it can be chosen in System Settings.
-- `aerro-theme-defaults` also makes it the default look of every account. This is the one for the image of a
-  distribution; it needs `plasmacenter-defaults`.
+- `aerro-theme-defaults` also makes it the default look of every account, and lays out Dolphin. This is the one for
+  the image of a distribution; it needs `plasmacenter-defaults`.
 
 Both are `noarch` and are installed next to those of the control panel:
 
