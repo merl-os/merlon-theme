@@ -25,7 +25,7 @@ if [[ "${1:-}" != "--inside" ]]; then
   done
   wait
   failed=0
-  declare -A shots=([shell]="desktop widgets start windows" [apps]="dolphin kwrite controls" [more]="dialog qml monitor")
+  declare -A shots=([shell]="desktop widgets start windows" [apps]="dolphin kwrite konsole controls" [more]="dialog qml monitor")
   for shot in $(for part in ${DESKTOP_PARTS:-shell apps more}; do printf "%s\n" {light,dark}-PART | while read -r v; do for s in ${shots[${part}]}; do echo "${v/PART/${s}}"; done; done; done); do
     [[ -s "${OUT}/${shot}.png" ]] || { echo "FAIL: ${shot}.png is missing"; failed=1; }
   done
@@ -95,6 +95,7 @@ if [[ "$3" == apps ]]; then
   capture dolphin 2.5 dolphin --select "${HOME}/Documents"
   capture places 2 dolphin --new-window "${HOME}"
   capture kwrite 2.5 kwrite "${HOME}/Documents/hello.c"
+  capture konsole 2.5 konsole --workdir "${HOME}/Documents"
   capture controls 2.5 python3 -I /tmp/app/tests/gallery-widgets.py --live
 else
   capture dialog 2 python3 -I /tmp/app/tests/gallery-dialog.py

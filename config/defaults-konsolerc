@@ -1,0 +1,13 @@
+[LightDarkTheme]
+SyncProfileWithSystemTheme=true
+LightThemeProfile=Merlon Light
+DarkThemeProfile=Merlon Dark
+
+[MainWindow][Toolbar mainToolBar]
+ToolButtonStyle=IconOnly
+
+[MainWindow][Toolbar sessionToolbar]
+ToolButtonStyle=IconOnly
+
+[TabBar]
+SearchTabsButton=HideSearchTabsButton

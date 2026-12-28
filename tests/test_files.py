@@ -4,6 +4,7 @@
     tests/test_files.py [folder assembled by tools/build.py]
 """
 
+import configparser
 import gzip
 import json
 import re
@@ -143,6 +144,39 @@ class Dolphin(unittest.TestCase):
         the address, it puts it over the files."""
         bars = {bar.get("name"): [a.get("name") for a in bar.iter("Action")] for bar in ET.parse(SHARE / "kxmlgui5/dolphin/dolphinui.rc").iter("ToolBar")}
         self.assertLessEqual({"hamburger_menu", "url_navigators"}, set(bars["mainToolBar"]))
+
+
+class Terminal(unittest.TestCase):
+    def read(self, path: Path) -> configparser.ConfigParser:
+        config = configparser.ConfigParser(interpolation=None, strict=False)
+        config.optionxform = str
+        self.assertTrue(config.read(path), f"{path} is missing")
+        return config
+
+    def test_names_what_exists(self) -> None:
+        """With a name that does not exist, Konsole goes back to its own profile and says nothing."""
+        chosen = self.read(SHARE / "aerro/xdg-defaults/konsolerc")["LightDarkTheme"]
+        for variant in ("Light", "Dark"):
+            profile = self.read(SHARE / f"konsole/Merlon{variant}.profile")
+            self.assertEqual(profile["General"]["Name"], chosen[f"{variant}ThemeProfile"])
+            self.assertTrue((SHARE / f"konsole/{profile['Appearance']['ColorScheme']}.colorscheme").exists())
+
+    def test_colors_can_be_read(self) -> None:
+        """The background is that of the open tab, and what programs write in colour is readable on it. Black and
+        white are left out: programs also use them as backgrounds."""
+
+        def light(color: str) -> float:
+            parts = [int(part) / 255 for part in color.split(",")]
+            linear = [part / 12.92 if part <= 0.04045 else ((part + 0.055) / 1.055) ** 2.4 for part in parts]
+            return 0.2126 * linear[0] + 0.7152 * linear[1] + 0.0722 * linear[2]
+
+        for variant in ("Light", "Dark"):
+            scheme = self.read(SHARE / f"konsole/Merlon{variant}.colorscheme")
+            background = scheme["Background"]["Color"]
+            self.assertEqual(background, self.read(SHARE / f"color-schemes/Aerro{variant}.colors")["Colors:View"]["BackgroundNormal"])
+            for name in ["Foreground", "Color0Intense", *(f"Color{i}{kind}" for i in range(1, 7) for kind in ("", "Intense"))]:
+                low, high = sorted((light(background), light(scheme[name]["Color"])))
+                self.assertGreaterEqual((high + 0.05) / (low + 0.05), 4.5, f"{variant}: {name}")
 
 
 class Packages(unittest.TestCase):

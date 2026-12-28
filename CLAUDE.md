@@ -77,6 +77,12 @@ It is not browser CSS. What has been checked with 6.8.4:
 - Dolphin writes on the selection with `HighlightedText` unless the style is called `breeze`
   (`usesTranslucentSelection`). That is why the selection is full accent.
 
+## Terminal (`tools/konsole.py`)
+
+- Checked with Konsole 26.12. `config/defaults-konsolerc` makes it change profile with the theme, also with it open. The terminal panel of
+  Dolphin takes that of the theme when it opens, and keeps it until it is opened again. It looks for the profiles by `Name`, so do not translate that name.
+- Hiding its toolbars by default is not possible from `konsolerc`: that is kept in the state of each user. They only have icons instead.
+
 ## Plasma style (`tools/plasma.py`)
 
 - It inherits from Breeze by whole files. If an SVG exists, whatever it lacks is not drawn:

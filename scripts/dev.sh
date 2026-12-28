@@ -7,7 +7,7 @@ IMAGE="localhost/aerro-theme-devcontainer:f45"
 STAGE="${ROOT}/build/root"
 DATA="${XDG_DATA_HOME:-${HOME}/.local/share}"
 # What gets installed in the user's folder: each of these belongs to Aerro only.
-FOLDERS=(color-schemes/AerroLight.colors color-schemes/AerroDark.colors union/styles/aerro plasma/desktoptheme/aerro plasma/look-and-feel/org.aerro.light plasma/look-and-feel/org.aerro.dark)
+FOLDERS=(color-schemes/AerroLight.colors color-schemes/AerroDark.colors union/styles/aerro plasma/desktoptheme/aerro plasma/look-and-feel/org.aerro.light plasma/look-and-feel/org.aerro.dark konsole/Merlon{Light,Dark}.{colorscheme,profile})
 export PYTHONDONTWRITEBYTECODE=1
 
 in_container() {

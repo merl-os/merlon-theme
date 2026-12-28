@@ -15,6 +15,7 @@ and the [Merlon Task Manager](https://github.com/merl-os/merlon-taskmanager).
 | Plasma style | Taskbar, popups, desktop widgets and their controls | `tools/plasma.py` |
 | Dolphin | The file manager with the layout of that of Windows 11: a bar of commands, tabs and details | `config/dolphin*` |
 | Colours | Those of the control panel, adjusted so that the selection is readable in unfocused windows | `colors/` |
+| Terminal | Colours and profiles of Konsole, which change with the theme | `tools/konsole.py` |
 | Global themes | “Merlon Light” and “Merlon Dark”, which put it all together | `tools/build.py` |
 
 The icons, the window decoration, the wallpaper and the Start menu are those of `plasmacenter-desktop`, a package of
@@ -62,8 +63,9 @@ scripts/kinoite.sh                  # on the Kinoite image; this is what CI runs
 ```
 
 - `aerro-theme` installs it so that it can be chosen in System Settings.
-- `aerro-theme-defaults` also makes it the default look of every account, and lays out Dolphin. This is the one for
-  the image of a distribution; it needs `plasmacenter-defaults`.
+- `aerro-theme-defaults` also makes it the default look of every account, lays out Dolphin and makes the terminal use its
+  colours. This is the one for the image of a distribution; it needs `plasmacenter-defaults`. Without it, choose the
+  “Merlon Light” or “Merlon Dark” profile in Konsole.
 
 Both are `noarch` and are installed next to those of the control panel:
 
@@ -78,6 +80,7 @@ dnf install ./aerro-theme-*.noarch.rpm            # in the Containerfile of a bo
   one it is.
 - The selected file has the full accent colour, not the soft tone of Windows 11, because many programs write in white
   on top of it.
+- The sixteen colours that programs use in the terminal do not follow the accent.
 - GTK apps keep their own theme.
 - Apps that set their own style, or that run in Flatpak without Union, do not change.
 

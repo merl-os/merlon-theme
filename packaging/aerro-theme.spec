@@ -5,7 +5,7 @@
 
 Name:           aerro-theme
 Version:        0.1.0
-Release:        3%{?dist}
+Release:        4%{?dist}
 Summary:        Flat, rounded look for applications, windows and widgets in Plasma
 
 License:        GPL-3.0-or-later
@@ -53,6 +53,7 @@ PYTHONDONTWRITEBYTECODE=1 python3 tests/test_files.py %{buildroot}
 %{_datadir}/aerro/xdg/
 %{_datadir}/color-schemes/AerroLight.colors
 %{_datadir}/color-schemes/AerroDark.colors
+%{_datadir}/konsole/
 %{_datadir}/union/styles/aerro/
 %{_datadir}/plasma/desktoptheme/aerro/
 %{_datadir}/plasma/look-and-feel/org.aerro.light/
@@ -73,6 +74,9 @@ PYTHONDONTWRITEBYTECODE=1 python3 tests/test_files.py %{buildroot}
 %{_sysconfdir}/skel/.local/state/dolphinstaterc
 
 %changelog
+* Mon Dec 28 2026 Merlon - 0.1.0-4
+- Colours and profiles for the terminal, light and dark
+
 * Mon Dec 28 2026 Merlon - 0.1.0-3
 - Dolphin has the layout of the file manager of Windows 11
 
