@@ -9,15 +9,15 @@ textarea,
 spinbox,
 searchfield
 {
-    padding: 6px 8px 6px 8px;
-    background-color: var(--aerro-view);
+    padding: 6px 10px 6px 10px;
+    background-color: var(--aerro-button);
     border: 1px solid var(--aerro-stroke);
-    border-bottom-color: var(--aerro-stroke-strong);
+    border-bottom-color: var(--aerro-stroke-field);
 
     &:hovered {
         background-color: var(--aerro-control-hover);
         border: 1px solid var(--aerro-stroke);
-        border-bottom-color: var(--aerro-stroke-strong);
+        border-bottom-color: var(--aerro-stroke-field);
     }
 
     &:active-focus,
@@ -37,6 +37,15 @@ searchfield
     & > .placeholder {
         color: var(--aerro-secondary);
     }
+}
+
+/* Over a dialog they sink instead of standing out. */
+dialog textfield,
+dialog textarea,
+dialog spinbox,
+dialog searchfield
+{
+    background-color: var(--aerro-view);
 }
 
 /* Those inside a cell or another control bring no frame of their own. */

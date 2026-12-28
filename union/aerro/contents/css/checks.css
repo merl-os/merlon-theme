@@ -11,8 +11,8 @@ radiodelegate,
 menuitem
 {
     & > indicator {
-        width: 18px;
-        height: 18px;
+        width: 20px;
+        height: 20px;
         border: 1px solid var(--aerro-stroke-strong);
         background-color: var(--aerro-pressed);
         color: var(--aerro-on-accent);
@@ -42,6 +42,11 @@ menuitem
         border: 1px solid var(--aerro-disabled);
         background-color: transparent;
     }
+
+    &:checked:disabled > indicator {
+        border: none;
+        background-color: var(--aerro-accent-disabled);
+    }
 }
 
 checkbox,
@@ -62,7 +67,7 @@ radiodelegate,
 menuitem.exclusive
 {
     & > indicator {
-        border-radius: 9px;
+        border-radius: 10px;
     }
 
     /*
@@ -96,17 +101,30 @@ menuitem radiobutton
     & > indicator,
     &:hovered > indicator,
     &:checked > indicator {
+        width: 16px;
+        height: 16px;
         border: none;
         background-color: transparent;
     }
 
     &:checked > indicator {
-        background-image: url("../images/check.svg") mask var(--aerro-text);
+        background-image: url("../images/check-menu.svg") mask var(--aerro-text);
     }
 
-    &.exclusive:checked > indicator {
+    &.exclusive:checked > indicator,
+    &.exclusive:checked:hovered > indicator,
+    &.exclusive:checked:disabled > indicator {
+        border: none;
+        background-color: transparent;
         background-image: url("../images/dot.svg") mask var(--aerro-text);
     }
+}
+
+checkbox,
+radiobutton
+{
+    padding: 0px;
+    spacing: 8px;
 }
 
 switch,

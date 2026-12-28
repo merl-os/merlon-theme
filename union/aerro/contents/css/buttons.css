@@ -13,13 +13,10 @@ toolbutton.raised
     padding: 6px 12px 6px 12px;
     background-color: var(--aerro-button);
     border: 1px solid var(--aerro-stroke);
-    /* The faint shadow that lifts it from the page. */
-    border-bottom-color: var(--aerro-stroke-bottom);
 
     &:hovered {
         background-color: var(--aerro-control-hover);
         border-color: var(--aerro-stroke);
-        border-bottom-color: var(--aerro-stroke-bottom);
     }
 
     &:pressed {
@@ -32,6 +29,44 @@ toolbutton.raised
         background-color: var(--aerro-control-disabled);
         border-color: var(--aerro-stroke);
         color: var(--aerro-disabled);
+    }
+}
+
+[colorset="view"] button,
+[colorset="view"] combobox,
+dialog button,
+dialog combobox
+{
+    background-color: var(--aerro-button-raised);
+
+    &:hovered {
+        background-color: var(--aerro-button-raised-hover);
+    }
+
+    &:pressed {
+        background-color: var(--aerro-button-raised-pressed);
+    }
+
+    &:disabled {
+        background-color: var(--aerro-control-disabled);
+    }
+}
+
+/* Its strip is of the colour of the window. */
+dialog dialogbuttonbox button
+{
+    background-color: var(--aerro-button);
+
+    &:hovered {
+        background-color: var(--aerro-control-hover);
+    }
+
+    &:pressed {
+        background-color: var(--aerro-control-pressed);
+    }
+
+    &:disabled {
+        background-color: var(--aerro-control-disabled);
     }
 }
 
@@ -48,6 +83,8 @@ button:highlighted:active-focus,
 page button:highlighted,
 applicationwindow button:highlighted,
 overlay button:highlighted,
+/* Only QtQuick says where the box is. */
+dialog dialogbuttonbox[position="footer"] button:highlighted,
 button:checked,
 roundbutton:checked,
 delaybutton:checked
@@ -66,13 +103,24 @@ delaybutton:checked
         color: var(--aerro-on-accent);
     }
 
+    /* The same, but faded. */
     &:disabled {
-        background-color: var(--aerro-control-disabled);
-        color: var(--aerro-disabled);
+        background-color: var(--aerro-accent-disabled);
+        color: var(--aerro-on-accent-disabled);
     }
 }
 
 /* In a toolbar there is only a background when there is something to say. */
+toolbutton
+{
+    padding: 6px 12px 6px 12px;
+    spacing: 10px;
+
+    &[display="icon-only"] {
+        padding: 6px;
+    }
+}
+
 toolbutton,
 button.flat,
 combobox.flat,
@@ -128,19 +176,25 @@ roundbutton.flat
 
 combobox
 {
-    padding: 6px 10px 6px 10px;
+    padding: 6px 11px 6px 12px;
+
+    & > indicator {
+        width: 14px;
+        height: 14px;
+        icon-color: var(--aerro-secondary);
+    }
 
     /* With something to type, it is a field: see fields.css. */
     &.editable,
     &.flat.editable {
         background-color: var(--aerro-view);
         border: 1px solid var(--aerro-stroke);
-        border-bottom-color: var(--aerro-stroke-strong);
+        border-bottom-color: var(--aerro-stroke-field);
 
         &:hovered {
             background-color: var(--aerro-control-hover);
             border-color: var(--aerro-stroke);
-            border-bottom-color: var(--aerro-stroke-strong);
+            border-bottom-color: var(--aerro-stroke-field);
         }
 
         &:active-focus,

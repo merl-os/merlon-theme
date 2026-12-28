@@ -9,17 +9,34 @@ popup,
 popup.combobox
 {
     padding: 4px;
-    border: 1px solid var(--aerro-stroke);
+    border: 1px solid var(--aerro-overlay-stroke);
     border-radius: var(--aerro-overlay-radius);
-    background-color: var(--tooltip-background-color);
-    box-shadow: 0px 6px var(--popup-shadow-size) 0px rgba(0, 0, 0, 0.24);
+    background-color: var(--aerro-overlay);
+    box-shadow: 0px 3px var(--popup-shadow-size) 0px rgba(0, 0, 0, 0.16);
+}
+
+/*
+ * The separators go almost from side to side: what is left there belongs to each entry. Not all of
+ * it, or a menu that opens beside the pointer would light up the entry that is there.
+ */
+menu
+{
+    padding: 3px 1px 3px 1px;
 }
 
 menuitem
 {
-    height: 32px;
-    padding: 6px 10px 6px 10px;
-    spacing: 10px;
+    height: 30px;
+    /* What is left between one and the next. The room of the shortest menu is that of Windows. */
+    inset: 1px 3px 1px 3px;
+    width: 192px;
+    padding: 6px 11px 6px 13px;
+    spacing: 8px;
+
+    arrow {
+        width: 14px;
+        height: 14px;
+    }
 
     &:hovered,
     &:highlighted,
@@ -42,7 +59,9 @@ menuitem
         color: var(--aerro-disabled);
     }
 
+    /* Union leaves this room even in those that have no shortcut. */
     shortcuttext {
+        spacing: 16px;
         color: var(--aerro-secondary);
     }
 }
@@ -50,7 +69,7 @@ menuitem
 menuseparator
 {
     /* QtWidgets draws no separator if any of the four sides is zero. */
-    inset: 4px;
+    inset: 3px 1px 3px 1px;
     background-color: var(--aerro-stroke);
 }
 
@@ -73,6 +92,16 @@ menubaritem
 
 popup.combobox
 {
+    /* With the classes, because Breeze's own inset for those states has them. */
+    itemdelegate,
+    itemdelegate.inside-list.hover-enabled:hovered,
+    itemdelegate.inside-list.hover-enabled:active-focus,
+    itemdelegate.inside-list.hover-enabled:highlighted,
+    itemdelegate.inside-list.hover-enabled:pressed {
+        padding: 6px 11px 6px 11px;
+        inset: 1px 0px 1px 0px;
+    }
+
     itemviewitem:highlight,
     itemdelegate:highlight,
     itemviewitem:highlighted,
@@ -83,10 +112,30 @@ popup.combobox
     }
 }
 
+/* What it says and, under it, its buttons in a strip. */
 dialog
 {
+    /* Its strip is one more thing to space out: with those 14, 24. */
+    padding: 0px 24px 10px 24px;
+    spacing: 14px;
     border: 1px solid var(--aerro-stroke);
     border-radius: var(--aerro-overlay-radius);
+    background-color: var(--aerro-overlay);
+
+    .header {
+        padding: 20px 24px 0px 24px;
+        font-size: 142%;
+        font-weight: 600;
+    }
+}
+
+dialog dialogbuttonbox
+{
+    padding: 20px;
+    spacing: 8px;
+    border-bottom-left-radius: var(--aerro-overlay-radius);
+    border-bottom-right-radius: var(--aerro-overlay-radius);
+    background-color: var(--aerro-window);
 }
 
 tooltip
