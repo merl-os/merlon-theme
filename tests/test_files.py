@@ -17,6 +17,7 @@ ROOT = Path(sys.argv.pop(1)) if len(sys.argv) > 1 and not sys.argv[1].startswith
 SHARE = ROOT / "usr/share"
 THEME = SHARE / "plasma/desktoptheme/aerro"
 BREEZE = Path("/usr/share/plasma/desktoptheme/default")
+DOLPHIN = Path("/usr/bin/dolphin")
 CSS = SHARE / "union/styles/aerro/contents"
 PIECES = ("topleft", "top", "topright", "left", "center", "right", "bottomleft", "bottom", "bottomright")
 
@@ -107,6 +108,42 @@ class UnionStyle(unittest.TestCase):
             for target in re.findall(r'@import "([^"/]+)"|url\("?([^")]+)"?\)', text):
                 target = target[0] or target[1]
                 self.assertTrue((CSS / "css" / target).exists() or (CSS / "images" / target).exists() or (CSS / target).exists(), f"{name}: {target} is missing")
+
+
+def interface_of_dolphin() -> ET.Element:
+    """The dolphinui.rc that the installed Dolphin has inside. Qt compresses it with zstd."""
+    from compression import zstd
+
+    program = DOLPHIN.read_bytes()
+    found = []
+    for match in re.finditer(re.escape(bytes.fromhex("28b52ffd")), program):
+        try:
+            data = zstd.ZstdDecompressor().decompress(program[match.start():])
+        except zstd.ZstdError:
+            continue
+        if b'<gui name="dolphin"' in data:
+            found.append(ET.fromstring(data))
+    # The other one, with a lower version, is that of phones.
+    return max(found, key=lambda gui: int(gui.get("version")))
+
+
+class Dolphin(unittest.TestCase):
+    @unittest.skipUnless(DOLPHIN.exists(), "needs Dolphin")
+    def test_interface_is_up_to_date(self) -> None:
+        """Dolphin says nothing if it leaves our toolbars out for being older than its own, or if a menu is missing."""
+        ours, theirs = ET.parse(SHARE / "kxmlgui5/dolphin/dolphinui.rc").getroot(), interface_of_dolphin()
+        # KDE looks for the version by itself, without an XML parser, and gives up if there is a comment before it.
+        before = (SHARE / "kxmlgui5/dolphin/dolphinui.rc").read_text().split("<gui ")[0]
+        self.assertNotIn("<!--", before)
+        self.assertEqual(ours.get("version"), theirs.get("version"), "copy the dolphinui.rc of Dolphin again, with our toolbars")
+        menus = lambda gui: [ET.canonicalize(ET.tostring(node), strip_text=True) for tag in ("MenuBar", "State") for node in gui.iter(tag)]  # noqa: E731
+        self.assertEqual(menus(ours), menus(theirs))
+
+    def test_main_toolbar_has_what_dolphin_needs(self) -> None:
+        """Without the menu button, Dolphin adds it and leaves a copy of the interface in the user's folder. Without
+        the address, it puts it over the files."""
+        bars = {bar.get("name"): [a.get("name") for a in bar.iter("Action")] for bar in ET.parse(SHARE / "kxmlgui5/dolphin/dolphinui.rc").iter("ToolBar")}
+        self.assertLessEqual({"hamburger_menu", "url_navigators"}, set(bars["mainToolBar"]))
 
 
 class Terminal(unittest.TestCase):

@@ -1,0 +1,12 @@
+# Defaults of Dolphin that look like the file manager of Windows 11. What each user chooses takes priority.
+[General]
+AlwaysShowTabBar=true
+DynamicView=true
+ShowStatusBar=FullWidth
+
+[DetailsMode]
+ExpandableFolders=false
+# With the whole row, Dolphin writes the date and the size in grey over the accent when the files do not have the focus.
+HighlightEntireRow=false
+IconSize=22
+PreviewSize=22

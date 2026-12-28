@@ -61,6 +61,22 @@ It is not browser CSS. What has been checked with 6.8.4:
 - `UNION_STYLE_NAME=aerro union-ruleinspector --type Button` shows what it resolves to. Its `--style` does not load the
   style. Use `UNION_DISABLE_STYLE_CACHE=1` when testing.
 
+## Dolphin (`config/dolphin*`)
+
+- Everything is configuration: Dolphin is that of Fedora. Its tabs go under the toolbars, and that cannot be changed from here.
+- `dolphinui.rc` is that of Dolphin with other toolbars. Dolphin uses the one with the highest `version`, and ours if they are
+  the same: when Dolphin raises it, ours stops being used without a word. `test_interface_is_up_to_date` tells.
+- Whoever has changed the toolbars or a shortcut of Dolphin has a copy in `~/.local/share/kxmlgui5/dolphin`, which wins.
+- An account that has already opened Dolphin has the position of its toolbars in `~/.local/state/dolphinstaterc`: there the
+  second one opens to the right of the first. `cp -r /etc/skel/.local ~/`, with Dolphin closed, leaves it as in a new one.
+- `dolphin-state` is what Dolphin itself saves, with the panel of places dragged to 145 px. The address starts where the panel
+  ends, and that is where the separator after “Crear nuevo” is, in Spanish: in other languages the button has another width.
+  Without it, the panel is as wide as its longest name, such as that of a disk. To change it, drag the panel in a new account,
+  close Dolphin and copy the `State` line of its `dolphinstaterc`.
+- The view (details, and its columns) cannot have a default in `/etc/xdg`: it goes in `/etc/skel`, for new accounts.
+- Dolphin writes on the selection with `HighlightedText` unless the style is called `breeze`
+  (`usesTranslucentSelection`). That is why the selection is full accent.
+
 ## Terminal (`tools/konsole.py`)
 
 - Checked with Konsole 26.12. `config/defaults-konsolerc` makes it change profile with the theme, also with it open. The terminal panel of
