@@ -18,7 +18,8 @@
     --aerro-pressed: modify-color(var(--aerro-text) set-alpha 0.035);
     --aerro-selected: modify-color(var(--aerro-text) set-alpha 0.08);
     --aerro-stroke: modify-color(var(--aerro-text) set-alpha 0.1);
-    --aerro-stroke-bottom: modify-color(var(--aerro-text) set-alpha 0.18);
+    /* The bottom edge of what one can type in. */
+    --aerro-stroke-field: modify-color(var(--aerro-text) set-alpha 0.35);
     --aerro-stroke-strong: modify-color(var(--aerro-text) set-alpha 0.5);
     --aerro-secondary: modify-color(var(--aerro-text) set-alpha 0.65);
     --aerro-disabled: modify-color(var(--aerro-text) set-alpha 0.36);
@@ -26,8 +27,18 @@
     --aerro-row-selected: modify-color(var(--aerro-accent) set-alpha 0.2);
     --aerro-accent-hover: mix(var(--aerro-accent), var(--aerro-window), 0.1);
     --aerro-accent-pressed: mix(var(--aerro-accent), var(--aerro-window), 0.2);
+    --aerro-accent-disabled: modify-color(var(--aerro-accent) set-alpha 0.38);
+    --aerro-on-accent-disabled: modify-color(var(--aerro-on-accent) set-alpha 0.38);
     --aerro-control-hover: mix(var(--aerro-button), var(--aerro-text), 0.04);
     --aerro-control-pressed: mix(var(--aerro-button), var(--aerro-window), 0.6);
+    /* Over a card or a dialog, which are lighter than the window, a button has to be lighter too. */
+    --aerro-button-raised: modify-color(var(--aerro-button) add rgb(11, 11, 11));
+    --aerro-button-raised-hover: mix(var(--aerro-button-raised), var(--aerro-text), 0.03);
+    --aerro-button-raised-pressed: mix(var(--aerro-button-raised), var(--aerro-window), 0.5);
+    /* What opens above the window, and its edge: a little darker, in light and in dark.
+     * The zero is there because Union subtracts the alpha too. */
+    --aerro-overlay: custom-color("kcolorscheme", "active", "tooltip", "background", "normal");
+    --aerro-overlay-stroke: modify-color(var(--aerro-overlay) subtract rgba(28, 28, 28, 0));
     --aerro-control-disabled: modify-color(var(--aerro-text) set-alpha 0.04);
 
     /* Controls have small corners; windows, menus and dialogs, bigger ones. */
@@ -61,7 +72,7 @@
     --button-shadow: none;
     --button-focus: var(--focus-outline);
 
-    --scrollbar-size: 14px;
-    --popup-shadow-size: 20px;
-    --dialog-shadow: 0px 8px 32px 0px rgba(0, 0, 0, 0.28);
+    --scrollbar-size: 12px;
+    --popup-shadow-size: 12px;
+    --dialog-shadow: 0px 4px 20px 0px rgba(0, 0, 0, 0.2);
 }

@@ -51,6 +51,12 @@ It is not browser CSS. What has been checked with 6.8.4:
 - In a `QDialog`, `:highlighted` matches every button.
 - The selection has the accent in unfocused windows too. That is why the schemes in `colors/` are those of PlasmaCenter with
   `ChangeSelectionColor=false`: if those change, copy them again.
+- Between two rules of different weight the heavier one wins, as in CSS: to undo one of Breeze's with classes
+  (`itemdelegate.inside-list.hover-enabled:highlighted`), write its classes too.
+- `modify-color(x add|subtract y)` works on the alpha as well: subtract with `rgba(…, 0)`.
+- `[colorset="view"]` and `dialogbuttonbox[position="footer"]` are only said by QtQuick. Over what is lighter than the
+  window (cards, dialogs) buttons are lighter too: `--aerro-button-raised`.
+- The Task Manager is the reference: its windowtest photographs show whether a change here moves something.
 - An `inset` with one side at 0 makes menu separators disappear in QtWidgets.
 - `UNION_STYLE_NAME=aerro union-ruleinspector --type Button` shows what it resolves to. Its `--style` does not load the
   style. Use `UNION_DISABLE_STYLE_CACHE=1` when testing.

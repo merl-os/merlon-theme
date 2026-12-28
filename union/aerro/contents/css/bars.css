@@ -97,13 +97,27 @@ rangeslider > handle:active-focus
     outline: var(--focus-outline);
 }
 
+/* A line that gets thicker when the pointer is near. */
 scrollbar
 {
-    padding: 4px;
-
-    &.horizontal,
     &.vertical {
         border: none;
+        padding: 2px 3px 2px 7px;
+
+        &:hovered,
+        &:pressed {
+            padding: 2px 3px 2px 3px;
+        }
+    }
+
+    &.horizontal {
+        border: none;
+        padding: 7px 2px 3px 2px;
+
+        &:hovered,
+        &:pressed {
+            padding: 3px 2px 3px 2px;
+        }
     }
 
     & > handle {
