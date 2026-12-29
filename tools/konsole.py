@@ -28,8 +28,10 @@ PALETTES = {
     ),
 }
 
+# With fewer fields in Font, Qt reads the weight on its old scale, where 400 is bold.
 PROFILE = """[Appearance]
 ColorScheme=Merlon{variant}
+Font=Droid Sans Mono,12,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
 
 [Cursor Options]
 CursorShape=1

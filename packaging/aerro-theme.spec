@@ -5,7 +5,7 @@
 
 Name:           aerro-theme
 Version:        0.1.0
-Release:        4%{?dist}
+Release:        5%{?dist}
 Summary:        Flat, rounded look for applications, windows and widgets in Plasma
 
 License:        GPL-3.0-or-later
@@ -19,6 +19,8 @@ Requires:       plasma-union >= 6.8
 Requires:       plasma-workspace
 # Icons, window decoration, wallpaper, Start menu and panel.
 Requires:       plasmacenter-desktop
+# That of the terminal.
+Requires:       google-droid-sans-mono-fonts
 
 %description
 Application style, Plasma style and global themes, light and dark, with flat
@@ -74,6 +76,9 @@ PYTHONDONTWRITEBYTECODE=1 python3 tests/test_files.py %{buildroot}
 %{_sysconfdir}/skel/.local/state/dolphinstaterc
 
 %changelog
+* Tue Dec 29 2026 Merlon - 0.1.0-5
+- The terminal uses Droid Sans Mono
+
 * Mon Dec 28 2026 Merlon - 0.1.0-4
 - Colours and profiles for the terminal, light and dark
 
