@@ -159,6 +159,8 @@ class Terminal(unittest.TestCase):
         for variant in ("Light", "Dark"):
             profile = self.read(SHARE / f"konsole/Merlon{variant}.profile")
             self.assertEqual(profile["General"]["Name"], chosen[f"{variant}ThemeProfile"])
+            family, _, _, _, weight, *rest = profile["Appearance"]["Font"].split(",")
+            self.assertEqual((family, weight, len(rest)), ("Droid Sans Mono", "400", 11), "with fewer fields, 400 is bold")
             self.assertTrue((SHARE / f"konsole/{profile['Appearance']['ColorScheme']}.colorscheme").exists())
 
     def test_colors_can_be_read(self) -> None:

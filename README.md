@@ -15,7 +15,7 @@ and the [Merlon Task Manager](https://github.com/merl-os/merlon-taskmanager).
 | Plasma style | Taskbar, popups, desktop widgets and their controls | `tools/plasma.py` |
 | Dolphin | The file manager with the layout of that of Windows 11: a bar of commands, tabs and details | `config/dolphin*` |
 | Colours | Those of the control panel, adjusted so that the selection is readable in unfocused windows | `colors/` |
-| Terminal | Colours and profiles of Konsole, which change with the theme | `tools/konsole.py` |
+| Terminal | Colours, font and profiles of Konsole, which change with the theme | `tools/konsole.py` |
 | Global themes | “Merlon Light” and “Merlon Dark”, which put it all together | `tools/build.py` |
 
 The icons, the window decoration, the wallpaper and the Start menu are those of `plasmacenter-desktop`, a package of
